@@ -6,7 +6,7 @@ import { creationProjects } from "@/data/creationProjects";
 import { personalProjects } from "@/data/projects";
 import { smartGateProjects } from "@/data/smartGateProjects";
 
-const FEATURED_IDS = [1, 101, 202, 100];
+const FEATURED_IDS = [1, 101, 202, 205];
 
 const allProjects = [
   ...smartGateProjects,

@@ -305,6 +305,23 @@
   }
 }
 
+/* banner hero divider — a baseline-ruler style strip between the
+   headline and the role/CTA row, standing in for a plain spacer */
+.banner-ruler {
+  border-top: 1px solid rgba(218, 243, 255, 0.18);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(218, 243, 255, 0.22) 0 1px,
+      transparent 1px 28px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--color-primary) 0 2px,
+      transparent 2px 196px
+    );
+}
+
 /* react-multi-carousel's own layout rules, copied in directly instead of
    importing its full stylesheet. We render our own CarouselArrow buttons
    and never use its default arrows/dots, so this skips the arrow/dot CSS

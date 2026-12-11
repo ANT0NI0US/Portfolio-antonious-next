@@ -82,7 +82,6 @@ export default async function ServiceDetails({
         mainTitle="What I Do"
         description={service.description}
         category={service.category}
-        tools={service.toolkit?.map((tool) => tool.alt)}
         icon={service.icon}
       />
       {/* WHAT'S INCLUDED */}

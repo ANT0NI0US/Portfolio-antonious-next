@@ -4,27 +4,39 @@ import { ICON_COLORS, IMPACT_COLORS } from "@/constants/colors";
 const pitches = [
   {
     tag: "01",
-    title: "I ship fast — and it stays fast.",
+    title: "I ship fast, and it stays fast.",
     description:
-      "Next.js App Router, SSG, and a real performance budget cut initial load time by 40% on my last project. Speed isn't a checkbox here, it's a metric I get graded on.",
+      "Next.js App Router, SSG, and a real performance budget cut initial load time by 40% on my last project. I track speed as closely as any client would.",
   },
   {
     tag: "02",
-    title: "I speak fluent RTL.",
+    title: "I'm full-stack. The backend is mine too.",
     description:
-      "Full bilingual Arabic/English builds with automatic RTL/LTR switching for 150+ clients — a skill most frontend devs never actually get tested on.",
+      "Built a complete Node.js/Express/MongoDB API from scratch: JWT auth with refresh tokens, Google OAuth, OTP + two-step verification, Redis-backed rate limiting, and a repository-pattern architecture. No framework did that for me.",
   },
   {
     tag: "03",
-    title: "SEO is baked in, not bolted on.",
+    title: "I speak fluent RTL.",
     description:
-      "Structured metadata, OpenGraph, and 60+ targeted keywords drove a 25% lift in organic visibility — a number that showed up in real analytics, not a slide deck.",
+      "Full bilingual Arabic/English builds with automatic RTL/LTR switching for 150+ clients. Most frontend devs never actually get tested on this.",
   },
   {
     tag: "04",
+    title: "SEO is baked in, not bolted on.",
+    description:
+      "Structured metadata, OpenGraph, and 60+ targeted keywords drove a 25% lift in organic visibility, a number that showed up in real analytics, not a slide deck.",
+  },
+  {
+    tag: "05",
     title: "I clean up the mess other devs avoid.",
     description:
-      "Refactored ~20% of a live legacy codebase without breaking production — the unglamorous work that quietly saves a team months later.",
+      "Refactored ~20% of a live legacy codebase without breaking production, the unglamorous work that saves a team months down the line.",
+  },
+  {
+    tag: "06",
+    title: "I deploy my own work, end to end.",
+    description:
+      "Beyond writing the code, I set up the full production deployment myself: an EC2 instance behind Nginx, auto-deployed on every push through a dedicated GitHub Actions pipeline with a deploy-only SSH key, the same backend running live right now.",
   },
 ];
 

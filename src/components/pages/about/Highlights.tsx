@@ -6,6 +6,7 @@ const stats = [
   { value: "8+", label: "production web apps shipped" },
   { value: "150+", label: "global clients served in Arabic & English" },
   { value: "2", label: "React/Next.js certifications" },
+  { value: "6+", label: "backend security features shipped (JWT, OAuth, OTP, 2FA)" },
 ];
 
 export default function Highlights() {
@@ -18,7 +19,7 @@ export default function Highlights() {
           position="start"
         />
 
-        <div className="mx-auto grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <div className="mx-auto grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
           {stats.map((s) => (
             <div
               key={s.label}
@@ -39,7 +40,7 @@ export default function Highlights() {
             href="/#qualification"
             className="text-primary me-auto text-sm font-semibold hover:underline sm:text-base"
           >
-            See my education & certifications →
+            See my education & certifications
           </Link>
         </p>
       </div>

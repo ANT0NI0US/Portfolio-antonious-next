@@ -8,14 +8,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = buildMetadata({
   title: "Antonious Nasr | Projects",
   description:
-    "A catalog of shipped projects — client work at Smart Gate and Création, alongside personal builds — spanning React, Next.js, and vanilla JavaScript.",
+    "A catalog of shipped projects: client work at Smart Gate and Création, plus personal builds in React, Next.js, and vanilla JavaScript.",
   path: "/projects",
   keywords: [
     "Portfolio Projects",
     "React Projects",
     "Next.js Projects",
     "Web Development Portfolio",
-    "Frontend Developer Projects",
+    "Full Stack Developer Projects",
     "Antonious Nasr",
   ],
 });
@@ -28,7 +28,7 @@ export default function Projects() {
       <PageHero
         eyebrow="projects"
         title="Full Project Catalog"
-        description="Every project I've shipped — client work at Smart Gate and Création, alongside personal builds — filterable by source."
+        description="Every project I've shipped, from client work at Smart Gate and Création to personal builds, filterable by source."
         crumbs={CRUMBS}
       />
 

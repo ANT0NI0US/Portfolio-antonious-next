@@ -22,6 +22,18 @@ import {
   CodeIcon,
   CustomizeIcon,
   AlertIcon,
+  KeyIcon,
+  UserCheckIcon,
+  ShieldUserIcon,
+  ImageIcon,
+  LanguageIcon,
+  ComponentsIcon,
+  PasswordIcon,
+  CloudIcon,
+  DeployIcon,
+  NotificationIcon,
+  ChatIcon,
+  HeartHandShakeIcon,
 } from "@/icons";
 import type { IconProps } from "@/icons/types";
 import type { ComponentType } from "react";
@@ -60,6 +72,7 @@ export interface ProjectData {
   imgUrl: string;
   url?: string;
   githubLink?: string;
+  githubLinkFrontend?: string;
   video?: string;
   documentation?: string;
   certificate?: string;
@@ -74,7 +87,7 @@ export interface ProjectData {
 }
 
 export const personalProjects: ProjectData[] = [
-  // REACT PROJECTS
+  // REACT PROJECT
   {
     id: 201,
     type: "React",
@@ -93,12 +106,12 @@ export const personalProjects: ProjectData[] = [
     imgUrl: `https://i.ibb.co/SxC6C4D/LMS-Ain-shams.webp`,
     keyObjectives: [
       "Deliver a full Learning Management System for Ain Shams University covering lecture materials, online quizzes, and course management.",
-      "Support two distinct user roles — professors and students — each with permissions matched to their needs.",
+      "Support two distinct user roles, professors and students, each with permissions matched to their needs.",
       "Let professors target quizzes at an entire class or a specific group, instead of only an all-or-nothing broadcast.",
       "Keep course materials and assignment deadlines organized and easy for students to find.",
     ],
     challengesSolved: [
-      "Coordinated two very different user experiences — professor and student — inside a single codebase.",
+      "Coordinated two very different user experiences, professor and student, inside a single codebase.",
       "Implemented quiz logic that could target either an entire cohort or a specific subgroup.",
       "Delivered a genuinely usable feature set within a graduation-project timeline, not just a demo.",
     ],
@@ -161,8 +174,188 @@ export const personalProjects: ProjectData[] = [
       },
     ],
   },
+  // BACKEND (NODE.JS) PROJECT
   {
     id: 202,
+    type: "Node.js",
+    category: "personal",
+    title: "Ghost Messages (Full Stack)",
+    imgUrl: "https://i.ibb.co/fG4hG5Vc/Ghost-messages.webp",
+    url: "https://ghost-messages-cloudinary-frontend.vercel.app",
+    githubLink:
+      "https://github.com/ANT0NI0US/Ghost-Messages-Cloudinary-Backend",
+    githubLinkFrontend:
+      "https://github.com/ANT0NI0US/Ghost-Messages-Cloudinary-Frontend",
+    stack: [
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "Redis",
+      "JWT",
+      "Cloudinary",
+      "React",
+      "Vite",
+    ],
+    languages: ["Arabic", "English"],
+    toolkit: [
+      {
+        src: "https://i.ibb.co/rfymsSbb/nodejs.webp",
+        url: "https://nodejs.org/",
+        alt: "Node.js",
+      },
+      {
+        src: "https://i.ibb.co/pqQysv3/express.webp",
+        url: "https://expressjs.com/",
+        alt: "Express",
+      },
+      {
+        src: "https://i.ibb.co/ycXt5DrS/mongodb.webp",
+        url: "https://www.mongodb.com/",
+        alt: "MongoDB",
+      },
+      {
+        src: "https://i.ibb.co/C3RD0VQ3/redis.webp",
+        url: "https://redis.io/",
+        alt: "Redis",
+      },
+      {
+        src: "https://i.ibb.co/VYcJZmTd/cloudinary.webp",
+        url: "https://cloudinary.com/",
+        alt: "Cloudinary",
+      },
+      {
+        src: "https://i.ibb.co/v4ZBRzxC/Amazon-Web-Services.webp",
+        url: "https://aws.amazon.com/",
+        alt: "AWS",
+      },
+      {
+        src: "https://i.ibb.co/SwYYVC8/react.webp",
+        url: "https://react.dev/",
+        alt: "React",
+      },
+      {
+        src: "https://i.ibb.co/YjQBNWh/vite.webp",
+        url: "https://vite.dev/",
+        alt: "vite",
+      },
+    ],
+    description:
+      "Full-stack anonymous messaging platform: a Node.js/Express/MongoDB API paired with its own React (Vite) client, deployed live on Vercel against MongoDB Atlas and a hosted Redis instance. Covers JWT access/refresh authentication, Google OAuth, email OTP and two-step verification, role-based authorization, AES-256-CBC phone number encryption, Cloudinary-hosted profile and cover images, Redis-backed per-route rate limiting (5 failed attempts per 5 minutes per IP/route), single- or all-device logout, and bilingual (Arabic/English) responses end to end.",
+    keyObjectives: [
+      "Build a secure, anonymous messaging platform backend from scratch with Node.js, Express, and MongoDB.",
+      "Support multiple sign-in paths (email/password and Google OAuth) without weakening security.",
+      "Protect the API against abuse with rate limiting and strict input validation on every endpoint.",
+      "Deliver bilingual (Arabic/English) API responses so the same backend can serve a bilingual frontend.",
+      "Ship a dedicated React (Vite) client alongside the API, with token-rotation-aware session handling and a bilingual RTL/LTR UI.",
+      "Deploy the full stack live, including the API, client, database, and cache, instead of stopping at a local demo.",
+    ],
+    challengesSolved: [
+      "Designed a repository-pattern data layer so no controller or service talks to Mongoose directly, keeping data access centralized and consistent.",
+      "Implemented JWT access/refresh token rotation alongside Google OAuth sign-in without duplicating authentication logic.",
+      "Built a two-step verification flow (OTP email + two-step login) with configurable expiry, trial limits, and Redis-backed blocking after repeated failures.",
+      "Validated every file upload by its real content type (not just the file extension) using the `file-type` package, closing a common upload security gap.",
+      "Centralized error handling with custom exception classes so every endpoint returns a consistent, predictable error shape.",
+      "Set up a real GitHub Actions → EC2 CI/CD pipeline for the plain backend: every push to main deploys itself, authenticated with a deploy-only SSH key kept separate from personal SSH access.",
+      "Ran the plain backend under PM2 cluster mode (one worker per CPU core) instead of a single process, and exposed it live at https://antitoxic-rosy-cover.ngrok-free.dev.",
+      "Encrypted stored phone numbers with AES-256-CBC so personal data stays unreadable at rest, not just in transit.",
+      "Built Redis-backed, per-route brute-force protection (5 failed attempts per 5 minutes per IP) instead of one generic global limiter.",
+      "Added session-level control, letting a user sign out one device or every device, by tracking and revoking tokens in Redis.",
+      "Wired a matching React client to the API's token-rotation flow: one silent retry on a 401 via a dedicated rotate-token endpoint, with a clean sign-out if the session was actually revoked.",
+    ],
+    responsibilities: [
+      "Architected the backend from scratch into modular feature folders (auth, user, conversation, message, request), each with its own controller, service, and Zod validation schema.",
+      "Implemented JWT authentication with access/refresh tokens, Google OAuth sign-in, email OTP verification, and two-step login verification.",
+      "Built role-based authorization middleware and conversation-access middleware to guard private endpoints.",
+      "Set up Redis for OTP/session state and rate limiting on sensitive endpoints.",
+      "Implemented file uploads with Multer, validating real file type and enforcing size/type limits.",
+      "Added bilingual (Arabic/English) API responses through a custom translation layer and language-detection middleware.",
+      "Hardened the API with Helmet, CORS, and Morgan request logging, and configured PM2 for production process management.",
+      "Integrated Cloudinary for profile photo and up to 5 cover images per user.",
+      "Added AES-256-CBC phone number encryption and dual password-hashing support (Argon2 and bcrypt).",
+      "Built the companion React (Vite) frontend end to end: auth flows, protected/guest-only route guards, and an Axios client with automatic token-rotation retry on 401.",
+      "Deployed both the API and the client to Vercel against MongoDB Atlas and a hosted Redis instance.",
+    ],
+    keyOutcomes: [
+      "Shipped a complete, working REST API covering authentication, user management, conversations, messages, and anonymous message requests.",
+      "Applied production backend patterns (repository pattern, custom exceptions, centralized error handling) independently, outside of any job requirement.",
+      "Proved the same security-first mindset used professionally on the Création API, this time hand-writing every line myself.",
+      "Built and deployed a complete, live full-stack system, with the React client and Node.js API both running in production against MongoDB Atlas and hosted Redis, not just demoed locally.",
+      "Also deployed the plain backend independently to a real AWS EC2 instance behind an automated GitHub Actions pipeline, a second production deployment strategy on the same project.",
+      "Recorded a live product walkthrough video, the same kind of proof point used for professional work.",
+    ],
+    keyFeatures: [
+      {
+        icon: KeyIcon,
+        title: "JWT Auth with Refresh Tokens",
+        description:
+          "Access/refresh token rotation handling login, logout, and session renewal securely.",
+      },
+      {
+        icon: UserCheckIcon,
+        title: "Google OAuth & OTP Verification",
+        description:
+          "Google sign-in alongside email OTP and two-step login verification for password-based accounts.",
+      },
+      {
+        icon: ShieldUserIcon,
+        title: "Role-Based Authorization",
+        description:
+          "Middleware-level guards so private endpoints only respond to the right users.",
+      },
+      {
+        icon: AlertIcon,
+        title: "Per-Route Rate Limiting",
+        description:
+          "5 failed attempts per 5 minutes per IP/route, backed by Redis rather than in-memory counters.",
+      },
+      {
+        icon: ImageIcon,
+        title: "Secure File Uploads",
+        description:
+          "Multer uploads validated by real file content type, not just file extension.",
+      },
+      {
+        icon: LanguageIcon,
+        title: "Bilingual API Responses",
+        description:
+          "Every response is returned in Arabic or English based on the request, including validation errors.",
+      },
+      {
+        icon: ComponentsIcon,
+        title: "Repository Pattern Architecture",
+        description:
+          "A dedicated data-access layer between services and Mongoose, keeping queries centralized and testable.",
+      },
+      {
+        icon: DatabaseIcon,
+        title: "MongoDB Data Modeling",
+        description:
+          "Mongoose schemas for users, conversations, messages, and requests, designed around real query patterns.",
+      },
+      {
+        icon: PasswordIcon,
+        title: "Encrypted PII & Dual Hashing",
+        description:
+          "Phone numbers encrypted with AES-256-CBC; passwords hashed with Argon2 or bcrypt.",
+      },
+      {
+        icon: CloudIcon,
+        title: "Cloudinary Media Storage",
+        description:
+          "Profile photo and up to 5 cover images per user, stored and served through Cloudinary.",
+      },
+      {
+        icon: DeployIcon,
+        title: "Two Live Deployments, Two Strategies",
+        description:
+          "Cloudinary variant + React client on Vercel with Atlas and hosted Redis; the plain backend self-deployed to AWS EC2 via a GitHub Actions CI/CD pipeline with PM2 cluster mode.",
+      },
+    ],
+  },
+  // REACT PROJECT
+  {
+    id: 203,
     type: "React",
     url: "https://storeify-website.vercel.app/",
     githubLink: "https://github.com/ANT0NI0US/STOREIFY",
@@ -175,7 +368,7 @@ export const personalProjects: ProjectData[] = [
     ],
     title: "STOREIFY - User",
     description:
-      "Our E-commerce platform delivers an engaging and seamless shopping experience with a beautifully designed home page featuring motion animations, a shop page showcasing all products with advanced filters for easy browsing, and a user-friendly order management system to view all past purchases. The `About Us` page provides a compelling overview of our mission, vision, and services, including fast shipping, secure payments, exceptional customer support, and hassle-free returns. Additionally, the contact page offers detailed information and an integrated email feature, enabling users to reach out directly for inquiries or feedback, ensuring a comprehensive and satisfying shopping journey.",
+      "An e-commerce storefront with a home page built around Framer Motion animations and a react-multi-carousel product showcase, a shop page with advanced filters (including a react-select category picker) for browsing the full catalog, and an order history view for past purchases. The About Us page covers the store's shipping, payments, support, and returns policies, and the contact page sends real inquiries through @emailjs/browser.",
     category: "personal",
     stack: ["React", "TypeScript", "Tailwind CSS"],
     languages: ["English"],
@@ -223,7 +416,7 @@ export const personalProjects: ProjectData[] = [
       },
     ],
     keyObjectives: [
-      "Build a full-featured e-commerce storefront from scratch — home, shop, product details, cart, and order history — using React and TypeScript.",
+      "Build a full-featured e-commerce storefront from scratch (home, shop, product details, cart, and order history) using React and TypeScript.",
       "Recreate a realistic multi-page shopping flow, including filtering, cart management, and order tracking, as a portfolio-grade case study.",
       "Practice production-style patterns: Redux for cart/order state, Firebase for data, and react-hook-form for validated forms.",
       "Ship a fully responsive, animated UI with Tailwind CSS and Framer Motion that feels close to a real commercial storefront.",
@@ -239,6 +432,7 @@ export const personalProjects: ProjectData[] = [
       "Implemented global state management with Redux for cart contents and order history.",
       "Integrated Firebase for persisting product, cart, and order data.",
       "Built and validated the checkout and contact forms with react-hook-form.",
+      "Wired the contact form to @emailjs/browser so messages actually arrive by email, with no backend of its own.",
       "Handled all responsive styling and micro-interactions with Tailwind CSS and Framer Motion.",
     ],
     keyFeatures: [
@@ -252,13 +446,13 @@ export const personalProjects: ProjectData[] = [
         icon: AnimationIcon,
         title: "Motion-Led Home Page",
         description:
-          "Framer Motion animations bring the landing experience to life without hurting performance.",
+          "Framer Motion animations and a react-multi-carousel product showcase bring the landing experience to life without hurting performance.",
       },
       {
         icon: FormIcon,
         title: "Validated Forms",
         description:
-          "Checkout and contact forms built with react-hook-form for reliable, user-friendly validation.",
+          "Checkout and contact forms built with react-hook-form and react-select, sending real email through @emailjs/browser.",
       },
       {
         icon: DatabaseIcon,
@@ -273,8 +467,9 @@ export const personalProjects: ProjectData[] = [
       "Produced a companion Admin Dashboard project (STOREIFY - Admin) that manages the same underlying data model.",
     ],
   },
+  // REACT PROJECT
   {
-    id: 203,
+    id: 204,
     type: "React",
     category: "personal",
     title: "STOREIFY - Admin",
@@ -284,7 +479,7 @@ export const personalProjects: ProjectData[] = [
     stack: ["React", "TypeScript", "Tailwind CSS"],
     languages: ["English"],
     description:
-      "An E-commerce admin dashboard that allows admins to manage products, tracking orders, show all users , and monitor overall store performance. It provides powerful tools for editing product details, filtering data, and viewing real-time statistics.",
+      "An e-commerce admin dashboard where admins manage products, track orders, review all users, and monitor overall store performance, with tools for editing product details, filtering data, and viewing real-time statistics.",
     toolkit: [
       {
         src: "https://i.ibb.co/SwYYVC8/react.webp",
@@ -342,14 +537,14 @@ export const personalProjects: ProjectData[] = [
       "Built product management screens: create, edit, and filter products.",
       "Built order tracking views so admins can follow order status end-to-end.",
       "Implemented a user list view for admins to review all registered users.",
-      "Added real-time statistics widgets summarizing store performance.",
+      "Added real-time statistics widgets, charted with react-apexcharts, summarizing store performance.",
     ],
     keyFeatures: [
       {
         icon: DashboardIcon,
         title: "Real-Time Statistics",
         description:
-          "At-a-glance widgets summarizing orders, products, and overall store performance.",
+          "At-a-glance charts (react-apexcharts) summarizing orders, products, and overall store performance.",
       },
       {
         icon: ProductIcon,
@@ -376,8 +571,350 @@ export const personalProjects: ProjectData[] = [
       "Rounded STOREIFY out into a two-sided system: storefront plus admin.",
     ],
   },
+  // BACKEND (NODE.JS) PROJECT
   {
-    id: 204,
+    id: 205,
+    type: "Node.js",
+    category: "personal",
+    title: "Auralyxo (Backend API)",
+    imgUrl: "https://i.ibb.co/v4ZmcLvD/auralyxo.png",
+    githubLink: "https://github.com/ANT0NI0US/Auralyxo-Backend",
+    stack: [
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "Redis",
+      "Socket.IO",
+      "AWS S3",
+      "Firebase Cloud Messaging",
+      "Zod",
+      "GraphQL",
+    ],
+    languages: ["Arabic", "English"],
+    toolkit: [
+      {
+        src: "https://i.ibb.co/35mF1FJ5/graphql.webp",
+        url: "https://graphql.org/",
+        alt: "GraphQL",
+      },
+      {
+        src: "https://i.ibb.co/rfymsSbb/nodejs.webp",
+        url: "https://nodejs.org/",
+        alt: "Node.js",
+      },
+      {
+        src: "https://i.ibb.co/pqQysv3/express.webp",
+        url: "https://expressjs.com/",
+        alt: "Express",
+      },
+      {
+        src: "https://i.ibb.co/Y4N1pq7J/Socket-io.png",
+        url: "https://socket.io/",
+        alt: "Socket.IO",
+      },
+      {
+        src: "https://i.ibb.co/PD2LvB8/Typescript.webp",
+        url: "https://www.typescriptlang.org/",
+        alt: "TypeScript",
+      },
+      {
+        src: "https://i.ibb.co/ycXt5DrS/mongodb.webp",
+        url: "https://www.mongodb.com/",
+        alt: "MongoDB",
+      },
+      {
+        src: "https://i.ibb.co/C3RD0VQ3/redis.webp",
+        url: "https://redis.io/",
+        alt: "Redis",
+      },
+      {
+        src: "https://i.ibb.co/v4ZBRzxC/Amazon-Web-Services.webp",
+        url: "https://aws.amazon.com/",
+        alt: "AWS",
+      },
+      {
+        src: "https://i.ibb.co/cdppNFx/Firebase.png",
+        url: "https://firebase.google.com/",
+        alt: "Firebase",
+      },
+    ],
+    description:
+      "A mini social-network backend built from scratch in TypeScript: posts, comments, reactions, friend requests, real-time one-to-one and group chat over Socket.IO with Redis-backed online presence, and real-time push notifications. Covers Google OAuth and Argon2-hashed authentication validated with Zod, AWS S3 file storage, Redis-cached Firebase Cloud Messaging push notifications across every device a user is signed into, and a generic repository base class shared across every data model.",
+    keyObjectives: [
+      "Build a genuine mini social-network backend (posts, comments, reactions, friend requests, notifications) in TypeScript from scratch.",
+      "Support real-time one-to-one and group chat, authenticated per socket connection, with Redis-tracked online presence across every device.",
+      "Support real-time push notifications across every device a user is signed into, not just a single session.",
+      "Store user media in AWS S3 instead of the local filesystem, for a stateless, deployable API.",
+      "Generalize data access with a shared repository base class instead of repeating query logic per model.",
+    ],
+    challengesSolved: [
+      "Authenticated every Socket.IO connection with the same JWT scheme as the REST API via a dedicated handshake middleware, then tracked each user's active socket IDs in Redis to support multi-device presence, only broadcasting `offline` once a user's last socket disconnects.",
+      "Built one-to-one and group chat over Socket.IO (`sendMessage`, `joinRoom`, `sendGroupMessage`), modeling group chats as Socket.IO rooms for fan-out while persisting every message to MongoDB for history and pagination.",
+      "Implemented multi-device push notifications by caching each user's Firebase Cloud Messaging tokens in Redis and fanning out sends with `Promise.allSettled`, so one failed device doesn't block the others.",
+      "Integrated AWS S3 for uploads via the AWS SDK and a presigned-URL flow, instead of writing files to local disk.",
+      "Designed a generic base repository class that every feature's repository extends, instead of hand-rolling the same Mongoose queries per model.",
+      "Modeled a small but real social graph (posts, comments, reactions, and friend requests) with Mongoose schemas and Zod validation on every input.",
+      "Removed a locally-committed Firebase service-account key from the codebase, replacing it with a base64-encoded environment variable and gitignoring the raw key file.",
+      "Added a GraphQL endpoint alongside the REST API for post lookups and reactions, reusing the exact same authentication middleware rather than gating it by endpoint. A public/private split for GraphQL specifically was considered and rejected, since authorization there belongs per resolver, not per transport.",
+    ],
+    responsibilities: [
+      "Built the posts, comments, reactions (likes), friend-request, and notification modules end to end.",
+      "Implemented the real-time layer: a Socket.IO gateway with JWT-based socket authentication, Redis-backed multi-device presence tracking, and one-to-one/group chat events.",
+      "Implemented Google OAuth and Argon2-based authentication with Zod request validation.",
+      "Set up AWS S3 for file storage and Firebase Admin / Cloud Messaging for push notifications.",
+      "Wrote a generic base repository class extended by every feature's data-access layer.",
+      "Hardened secret handling by moving the Firebase credentials out of a committed file and into an environment variable.",
+    ],
+    keyOutcomes: [
+      "Delivered a second, independent backend demonstrating breadth beyond Ghost Messages: a different language (TypeScript), a different cloud provider (AWS S3), and a different real-time mechanism (push notifications).",
+      "Practiced generalizing the repository pattern into a reusable base class instead of repeating it per feature.",
+      "Applied a real secret-rotation fix, moving a committed file key to an environment variable, on a project that had already made that mistake, instead of only in theory.",
+    ],
+    keyFeatures: [
+      {
+        icon: UsersIcon,
+        title: "Real-Time Chat & Presence (Socket.IO)",
+        description:
+          "JWT-authenticated Socket.IO gateway for one-to-one and group chat, with Redis-tracked online presence across every device.",
+      },
+      {
+        icon: NotificationIcon,
+        title: "Multi-Device Push Notifications",
+        description:
+          "Firebase Cloud Messaging tokens cached per device in Redis; sends fan out with Promise.allSettled.",
+      },
+      {
+        icon: CloudIcon,
+        title: "AWS S3 File Storage",
+        description:
+          "Uploads stored in S3 via the AWS SDK and a presigned-URL flow, not the local filesystem.",
+      },
+      {
+        icon: ChatIcon,
+        title: "Posts, Comments & Reactions",
+        description:
+          "A small social graph of posts, comments, and reactions (likes), modeled end to end.",
+      },
+      {
+        icon: HeartHandShakeIcon,
+        title: "Friend Requests",
+        description:
+          "A complete friend-request flow backing the notification system.",
+      },
+      {
+        icon: ComponentsIcon,
+        title: "Generic Repository Base Class",
+        description:
+          "One shared base repository every feature extends, instead of repeated Mongoose query code.",
+      },
+      {
+        icon: UserCheckIcon,
+        title: "Google OAuth + Argon2 Auth",
+        description:
+          "Google sign-in alongside Argon2-hashed password authentication, validated with Zod. Sessions are revoked by JWT ID (jti) and cached in Redis, with user profiles hydrated from cache for faster reads.",
+      },
+      {
+        icon: CodeIcon,
+        title: "GraphQL Alongside REST",
+        description:
+          "A GraphQL endpoint covering post lookups and reactions, sharing the same authentication middleware and services as the REST routes rather than duplicating them.",
+      },
+    ],
+  },
+  // NEXT.JS PROJECT
+  {
+    id: 206,
+    type: "Next.js",
+    category: "personal",
+    title: "Luxe Layover - Guest Site",
+    imgUrl:
+      "https://res.cloudinary.com/dnekgcumk/image/upload/v1796415724/luxe_layover_users_ooyblg.png",
+    url: "https://luxe-layover-users.vercel.app/",
+    githubLink: "https://github.com/ANT0NI0US/luxe-layover-users",
+    stack: [
+      "Next.js",
+      "next-auth",
+      "Supabase",
+      "Tailwind CSS",
+      "react-day-picker",
+      "date-fns",
+    ],
+    languages: ["English"],
+    toolkit: [
+      {
+        src: "https://i.ibb.co/rRdcbGrX/Next-js.webp",
+        url: "https://nextjs.org/",
+        alt: "Next.js",
+      },
+      {
+        src: "https://i.ibb.co/WyVJpw0/tailwind.png",
+        url: "https://tailwindcss.com/",
+        alt: "Tailwind CSS",
+      },
+    ],
+    description:
+      "A guest-facing booking site for Luxe Layover, a boutique cabin rental business in the Italian Dolomites, built on the Next.js App Router with Server Actions and Supabase. Guests browse cabins, pick dates on an availability-aware calendar, sign in with Google, and manage their own reservations and profile from a dedicated guest area.",
+    keyObjectives: [
+      "Let guests browse cabins, check live availability, and book a stay without a page reload, using Server Actions end to end.",
+      "Support Google sign-in and give each guest a self-service area to view, edit, and cancel their own reservations.",
+      "Keep the booking calendar, guest profile, and account overview backed by real Supabase data, not mocked state.",
+      "Ship production-grade SEO out of the box: structured data, an auto-generated sitemap, and a robots policy that keeps private guest routes out of search results.",
+    ],
+    challengesSolved: [
+      "Diagnosed and fixed a live Google sign-in failure caused by a trailing slash in `NEXTAUTH_URL`, a known Auth.js v5 beta gotcha that broke callback URL construction.",
+      "Found that the country-list API the profile form depended on (restcountries.com) had fully deprecated its entire legacy version tree, and replaced it with a bundled, dependency-free static dataset paired with flagcdn.com for flags, so the feature no longer depends on a third-party service that keeps changing.",
+      "Fixed a Supabase Storage upload that silently failed because the bucket's public-read setting doesn't grant upload permission, by adding the missing authenticated INSERT policy.",
+      "Found and fixed a CSS Grid stretch bug where the booking panel's row was being inflated to match the calendar's height, leaving a block of empty space below the form instead of the form filling it, by making the form a flex column that fills the stretched row.",
+      "Replaced the old, deprecated country API and ran a full content, typography, and accessibility pass across the site, including raising text-over-image contrast with a proper scrim and adding a true frosted-glass (backdrop-blur) effect to the mobile nav.",
+    ],
+    responsibilities: [
+      "Built the cabin browsing, filtering, and detail pages, and the Server-Action-powered booking flow with an availability-aware react-day-picker calendar.",
+      "Implemented Google sign-in with next-auth v5 and the guest account area: an overview dashboard, a reservations list with edit/cancel, and a profile page with nationality and avatar fields.",
+      "Replaced a deprecated third-party country API with a bundled static dataset, closing a recurring runtime failure for good.",
+      "Added full Open Graph/Twitter metadata, a `LodgingBusiness` JSON-LD schema, and Next.js-generated `robots.txt`/`sitemap.xml` (the sitemap pulls every cabin page straight from Supabase).",
+    ],
+    keyOutcomes: [
+      "Shipped a complete guest booking experience end to end: browse, book, sign in, and self-service account management.",
+      "Practiced debugging real, production-shaped bugs, an Auth.js redirect quirk, a dead third-party API, a Supabase Storage policy gap, a CSS Grid stretch bug, instead of only building green-field features.",
+      "Replaced an external dependency that could break again at any time (the countries API) with a self-contained, dependency-free solution.",
+    ],
+    keyFeatures: [
+      {
+        icon: UserCheckIcon,
+        title: "Google Sign-In",
+        description:
+          "Guests sign in with Google via next-auth v5, with a session-aware guest area gated behind it.",
+      },
+      {
+        icon: CalendarIcon,
+        title: "Availability-Aware Booking",
+        description:
+          "A react-day-picker calendar that blocks already-booked dates, feeding a Server-Action booking flow.",
+      },
+      {
+        icon: UsersIcon,
+        title: "Self-Service Guest Area",
+        description:
+          "An overview dashboard plus a reservations list where guests edit or cancel their own upcoming stays.",
+      },
+      {
+        icon: DocumentIcon,
+        title: "Guest Profile",
+        description:
+          "Nationality (from a bundled, dependency-free country dataset), national ID, and avatar-ready profile fields.",
+      },
+      {
+        icon: SearchIcon,
+        title: "SEO-Ready Out of the Box",
+        description:
+          "Open Graph/Twitter cards, LodgingBusiness structured data, and an auto-generated sitemap and robots policy.",
+      },
+    ],
+  },
+  // REACT PROJECT
+  {
+    id: 207,
+    type: "React",
+    category: "personal",
+    title: "Luxe Layover - Admin",
+    imgUrl:
+      "https://res.cloudinary.com/dnekgcumk/image/upload/v1796415723/luxe_layover_admin_d4ceq9.png",
+    url: "https://luxe-layover-admin.vercel.app/",
+    githubLink: "https://github.com/ANT0NI0US/luxe-layover-admin",
+    stack: [
+      "React",
+      "Vite",
+      "Supabase",
+      "TanStack Query",
+      "styled-components",
+      "React Hook Form",
+      "Recharts",
+    ],
+    languages: ["English"],
+    toolkit: [
+      {
+        src: "https://i.ibb.co/SwYYVC8/react.webp",
+        url: "https://react.dev/",
+        alt: "React",
+      },
+      {
+        src: "https://i.ibb.co/YjQBNWh/vite.webp",
+        url: "https://vite.dev/",
+        alt: "vite",
+      },
+      {
+        src: "https://i.ibb.co/dJkTtBgX/Tanstack-Query.webp",
+        url: "https://tanstack.com/query/latest",
+        alt: "TanStack React Query",
+      },
+      {
+        src: "https://i.ibb.co/wCDsh5n/react-hook-form.webp",
+        url: "https://react-hook-form.com/",
+        alt: "react-hook-form",
+      },
+    ],
+    description:
+      "The companion admin dashboard for Luxe Layover: staff manage cabins, bookings, guest check-in/check-out, and account/app settings, all backed by the same Supabase project as the guest site, with TanStack Query handling every read and write.",
+    keyObjectives: [
+      "Give staff one dashboard to manage cabins (with photo uploads), bookings, and guest check-in/check-out.",
+      "Surface at-a-glance stats and charts for a configurable date range.",
+      "Let staff manage their own account, including an uploadable avatar, and create new staff logins.",
+    ],
+    challengesSolved: [
+      "Diagnosed an avatar upload that failed silently because the `avatars` Supabase Storage bucket had no INSERT policy at all, a public bucket only makes reads public, and added the missing authenticated-upload policy.",
+      "Tracked a new staff account's login failure to Supabase's shared, low-throughput built-in email sender hitting its rate limit before the confirmation email ever sent, confirmed it directly in the Auth logs, and resolved it immediately via a direct `email_confirmed_at` update, with Resend's free-tier SMTP as the real long-term fix.",
+      "Replaced the dashboard's leftover default branding (an old course template's logo and name baked into the favicon and sidebar images) with the project's real logo and name, rendered as live text instead of being baked into the image.",
+    ],
+    responsibilities: [
+      "Built the cabin management screens (create, edit, duplicate, delete, photo upload), the bookings table, and the check-in/check-out flow.",
+      "Implemented the dashboard's stats and Recharts charts for a configurable date range.",
+      "Built account management (name, password, avatar) and the staff signup flow, backed by Supabase Auth and Storage.",
+      "Wired every data operation through TanStack Query for caching, invalidation, and mutation state.",
+      "Added full SEO/share metadata (Open Graph, Twitter card, favicon) and rebranded the app from its original course-template identity.",
+    ],
+    keyOutcomes: [
+      "Shipped a complete staff-facing dashboard sharing one Supabase backend with the guest site.",
+      "Diagnosed two separate, non-obvious Supabase configuration gaps (a missing Storage policy and an exhausted email rate limit) by reading the actual dashboard state and logs instead of guessing.",
+      "Practiced TanStack Query as the sole data layer for a real multi-page admin app: queries, mutations, and cache invalidation throughout.",
+    ],
+    keyFeatures: [
+      {
+        icon: DashboardIcon,
+        title: "Configurable Stats & Charts",
+        description:
+          "Recharts-powered dashboard summarizing bookings and sales for any date range.",
+      },
+      {
+        icon: ImageIcon,
+        title: "Cabin Management",
+        description:
+          "Create, edit, duplicate, and delete cabins, including photo uploads to Supabase Storage.",
+      },
+      {
+        icon: CheckIcon,
+        title: "Check-In / Check-Out",
+        description:
+          "Confirm guest arrival, record breakfast add-ons, and process check-out.",
+      },
+      {
+        icon: KeyIcon,
+        title: "Staff Accounts",
+        description:
+          "Supabase-Auth-backed staff signup, plus self-service name, password, and avatar updates.",
+      },
+      {
+        icon: DatabaseIcon,
+        title: "TanStack Query Data Layer",
+        description:
+          "Every read and write goes through TanStack Query for caching, invalidation, and mutation state.",
+      },
+    ],
+  },
+  // REACT PROJECT
+  {
+    id: 208,
     type: "React",
     category: "personal",
     title: "TOTOS",
@@ -385,7 +922,7 @@ export const personalProjects: ProjectData[] = [
     url: "https://totos-movies.vercel.app/",
     githubLink: "https://github.com/ANT0NI0US/Totos",
     description:
-      "Movie-related project. offering a wide array of trending, top-rated, upcoming, and popular movies. Users can explore an extensive collection of both movies and TV shows, with the ability to search by genre for a more tailored experience. Whether you're looking for the latest hits or planning ahead for upcoming releases, TOTOS provides everything you need in one intuitive and sleek platform. The powerful search functionality ensures users can easily find titles based on their preferences, making it simple to explore the world of entertainment.",
+      "A movie and TV discovery app covering trending, top-rated, upcoming, and popular titles, with genre-based search across both movies and TV shows.",
     stack: ["React", "JavaScript", "Tailwind CSS"],
     languages: ["English"],
     toolkit: [
@@ -420,7 +957,7 @@ export const personalProjects: ProjectData[] = [
       "Keep browsing fast and visually polished across devices.",
     ],
     challengesSolved: [
-      "Organized multiple content categories — trending, top-rated, upcoming, popular — into one coherent navigation.",
+      "Organized multiple content categories (trending, top-rated, upcoming, popular) into one coherent navigation.",
       "Implemented genre-based search that works consistently across both movies and TV shows.",
       "Kept the UI sleek and responsive while rendering large, image-heavy result grids.",
     ],
@@ -455,8 +992,9 @@ export const personalProjects: ProjectData[] = [
       "Strengthened UI skills for image-heavy, browse-first interfaces.",
     ],
   },
+  // REACT PROJECT
   {
-    id: 205,
+    id: 209,
     type: "React",
     category: "personal",
     title: "EVOGYM",
@@ -466,7 +1004,7 @@ export const personalProjects: ProjectData[] = [
     stack: ["React", "Typescript", "Tailwind CSS"],
     languages: ["English"],
     description:
-      "Gym-related project. offering a visual feast of high-quality animation and a design that adapts seamlessly to any device.designed with a user-friendly interface that ensures a delightful browsing experience.",
+      "A gym and fitness club marketing site with animated sections built in Framer Motion, a fully responsive layout, and a react-hook-form-powered contact flow.",
     toolkit: [
       {
         src: "https://i.ibb.co/SwYYVC8/react.webp",
@@ -504,7 +1042,7 @@ export const personalProjects: ProjectData[] = [
     keyObjectives: [
       "Build a gym and fitness club marketing site with a strong visual identity.",
       "Use animation to create a visually rich landing experience without hurting usability.",
-      "Ensure the design adapts seamlessly across desktop, tablet, and mobile.",
+      "Make the design work cleanly across desktop, tablet, and mobile.",
     ],
     challengesSolved: [
       "Balanced heavy animation with a smooth, responsive experience across devices.",
@@ -539,8 +1077,9 @@ export const personalProjects: ProjectData[] = [
       "Practiced pairing Framer Motion animation with a fully responsive Tailwind layout.",
     ],
   },
+  // REACT PROJECT
   {
-    id: 206,
+    id: 210,
     type: "React",
     category: "personal",
     title: "TRAVEL THE WORLD",
@@ -555,7 +1094,8 @@ export const personalProjects: ProjectData[] = [
       },
     ],
     description:
-      "Travel the World helps you log every country and city you visit. Choose locations from a map or use your current location, then add personal notes for future reference. You can easily access Wikipedia information about any saved city. The app is divided into two main tabs: 'Cities,' where you track all the cities you've visited, and 'Countries,' where you view the countries you've been to, complete with their national flags.",
+      "Travel the World helps you log every country and city you visit. Choose locations from a map (built with react-leaflet) or use your current location, then add personal notes for future reference. You can easily access Wikipedia information about any saved city. The app is divided into two main tabs: 'Cities,' where you track all the cities you've visited, and 'Countries,' where you view the countries you've been to, complete with their national flags.",
+    stack: ["React", "Leaflet", "Firebase", "react-datepicker"],
     toolkit: [
       {
         src: "https://i.ibb.co/SwYYVC8/react.webp",
@@ -572,6 +1112,10 @@ export const personalProjects: ProjectData[] = [
       {
         src: "https://i.ibb.co/VNpdqLX/javascript.webp",
         alt: "Javascript",
+      },
+      {
+        src: "https://i.ibb.co/cdppNFx/Firebase.png",
+        alt: "Firebase",
       },
       {
         src: "https://i.ibb.co/YjQBNWh/vite.webp",
@@ -624,8 +1168,9 @@ export const personalProjects: ProjectData[] = [
       "Practiced integrating multiple browser and third-party (Wikipedia) data sources into a React app.",
     ],
   },
+  // REACT PROJECT
   {
-    id: 207,
+    id: 211,
     type: "React",
     category: "personal",
     title: "FAST-PIZZA",
@@ -685,7 +1230,7 @@ export const personalProjects: ProjectData[] = [
         icon: ShoppingCartIcon,
         title: "Menu-to-Order Flow",
         description:
-          "Pick items, fill in delivery details, and confirm — a complete ordering journey.",
+          "Pick items, fill in delivery details, and confirm the order.",
       },
       {
         icon: LocationIcon,
@@ -705,8 +1250,9 @@ export const personalProjects: ProjectData[] = [
       "Practiced combining Redux-driven multi-step state with react-router-dom navigation.",
     ],
   },
+  // REACT PROJECT
   {
-    id: 208,
+    id: 212,
     type: "React",
     category: "personal",
     title: "THE REACT QUIZ",
@@ -771,8 +1317,9 @@ export const personalProjects: ProjectData[] = [
       "Practiced building timer-driven state machines in React.",
     ],
   },
+  // REACT PROJECT
   {
-    id: 209,
+    id: 213,
     type: "React",
     category: "personal",
     title: "FRIENDS BILL",
@@ -823,7 +1370,7 @@ export const personalProjects: ProjectData[] = [
         icon: FormIcon,
         title: "Simple Expense Form",
         description:
-          "Enter an amount and who paid — the balance updates automatically.",
+          "Enter an amount and who paid, and the balance updates automatically.",
       },
       {
         icon: CheckIcon,
@@ -836,8 +1383,9 @@ export const personalProjects: ProjectData[] = [
       "Practiced modeling stateful relationships driven by simple form input.",
     ],
   },
+  // REACT PROJECT
   {
-    id: 210,
+    id: 214,
     type: "React",
     category: "personal",
     title: "PACKING LUGGAGE",
@@ -845,7 +1393,7 @@ export const personalProjects: ProjectData[] = [
     url: "https://the-luggage.vercel.app/",
     githubLink: "https://github.com/ANT0NI0US/Travel-luggage",
     description:
-      "versatile packing management application that helps you organize your travel needs efficiently. With Luggage, you can add as many items as you need for your trips, specifying the quantity for each. The app allows you to mark items as packed, remove items, and sort your list by order, description, or packed status. You can also clear the entire list with a single action. Additionally, Luggage provides a handy percentage indicator showing how much of your packing is complete, helping you stay on top of your travel preparations.",
+      "A packing checklist app. Add as many items as you need for a trip, each with its own quantity, then mark items packed, remove them, sort the list by order, description, or packed status, or clear it in one action. A percentage indicator tracks how much of the packing is done.",
     toolkit: [
       {
         src: "https://i.ibb.co/SwYYVC8/react.webp",
@@ -902,8 +1450,9 @@ export const personalProjects: ProjectData[] = [
       "Practiced derived-state calculations driven by list mutations.",
     ],
   },
+  // REACT PROJECT
   {
-    id: 211,
+    id: 215,
     type: "React",
     category: "personal",
     title: "WORKOUT-TIMER",
@@ -911,7 +1460,7 @@ export const personalProjects: ProjectData[] = [
     url: "https://wokout-timer.vercel.app/",
     githubLink: "https://github.com/ANT0NI0US/workout-timer",
     description:
-      "Your ultimate fitness companion! Choose from a variety of workout types, set the number of sets, customize your break times, and define the duration of each set. Stay focused and track your progress effortlessly with this intuitive app",
+      "A configurable workout timer. Choose the workout type, number of sets, break duration, and set length, then track your progress through the session.",
     toolkit: [
       {
         src: "https://i.ibb.co/SwYYVC8/react.webp",
@@ -967,8 +1516,9 @@ export const personalProjects: ProjectData[] = [
       "Practiced building accurate interval and countdown timer logic in React.",
     ],
   },
+  // REACT PROJECT
   {
-    id: 212,
+    id: 216,
     type: "React",
     category: "personal",
     title: "Notes",
@@ -976,7 +1526,7 @@ export const personalProjects: ProjectData[] = [
     url: "https://notes-phi-nine-91.vercel.app/",
     githubLink: "https://github.com/ANT0NI0US/Notes",
     description:
-      "Notes App is a simple and efficient note-taking application. It features a rich-text editor powered by React Quill, allowing users to create, edit, and manage their notes effortlessly. Users can add formatted content, save it to a list, and update existing notes whenever needed. The app ensures a smooth and dynamic experience, making note-taking more interactive and user-friendly.",
+      "A note-taking app with a rich-text editor powered by react-quill-new. Notes can be formatted, saved to a list, and updated at any time.",
     toolkit: [
       {
         src: "https://i.ibb.co/SwYYVC8/react.webp",
@@ -1004,15 +1554,15 @@ export const personalProjects: ProjectData[] = [
       },
     ],
     keyObjectives: [
-      "Build a rich-text note-taking app powered by React Quill.",
+      "Build a rich-text note-taking app powered by react-quill-new.",
       "Let users create, edit, format, and update notes smoothly.",
     ],
     challengesSolved: [
-      "Integrated a third-party rich-text editor (React Quill) cleanly into a React + Zustand app.",
+      "Integrated a third-party rich-text editor (react-quill-new, a maintained fork of the original) cleanly into a React + Zustand app.",
       "Kept note state (create, update, list) simple and predictable with Zustand.",
     ],
     responsibilities: [
-      "Integrated React Quill for rich-text editing.",
+      "Integrated react-quill-new for rich-text editing.",
       "Built the note list, creation, and update flow.",
       "Managed note state with Zustand.",
     ],
@@ -1021,7 +1571,7 @@ export const personalProjects: ProjectData[] = [
         icon: TextEditorIcon,
         title: "Rich-Text Editing",
         description:
-          "Format notes with a full rich-text editor powered by React Quill.",
+          "Format notes with a full rich-text editor powered by react-quill-new.",
       },
       {
         icon: DocumentIcon,
@@ -1040,8 +1590,9 @@ export const personalProjects: ProjectData[] = [
       "Practiced integrating a rich-text editor alongside lightweight (Zustand) state management.",
     ],
   },
+  // REACT PROJECT
   {
-    id: 213,
+    id: 217,
     type: "React",
     category: "personal",
     title: "Todo-List",
@@ -1110,9 +1661,9 @@ export const personalProjects: ProjectData[] = [
       "Practiced keeping a small app's state intentionally simple.",
     ],
   },
-  // HTML CSS PROJECTS
+  // HTML CSS PROJECT
   {
-    id: 214,
+    id: 218,
     type: "Html & CSS & JS",
     category: "personal",
     title: "Kasper",
@@ -1120,7 +1671,7 @@ export const personalProjects: ProjectData[] = [
     url: "https://kasper-template-website.vercel.app/",
     githubLink: "https://github.com/ANT0NI0US/KasperTemplateWebsite",
     description:
-      "Website powered by Kasper Templates, featuring a sleek and dynamic design. Complemented by a user-friendly interface. Engage with smooth animations that elevate user interaction, enhancing your browsing experience across all devices. Navigate seamlessly through our diverse sections, including Home, Services, Portfolio, About, Pricing, and Contact, all enhanced with a stylish dark mode option for a personalized browsing experience.",
+      "A recreation of the Kasper template: Home, Services, Portfolio, About, Pricing, and Contact sections, with animated transitions and a dark mode toggle.",
     toolkit: [
       {
         src: "https://i.ibb.co/yXxpkMk/CSS.webp",
@@ -1172,8 +1723,9 @@ export const personalProjects: ProjectData[] = [
       "Practiced structuring a larger vanilla HTML/CSS/JS site into clear, reusable sections.",
     ],
   },
+  // HTML CSS PROJECT
   {
-    id: 215,
+    id: 219,
     type: "Html & CSS & JS",
     category: "personal",
     title: "Leon",
@@ -1212,8 +1764,9 @@ export const personalProjects: ProjectData[] = [
       "Established habits that carried into every later project.",
     ],
   },
+  // HTML CSS PROJECT
   {
-    id: 216,
+    id: 220,
     type: "Html & CSS & JS",
     category: "personal",
     title: "Cartoon",
@@ -1221,7 +1774,7 @@ export const personalProjects: ProjectData[] = [
     url: "https://cartoon-smoky-nine.vercel.app/",
     githubLink: "https://github.com/ANT0NI0US/Cartoon",
     description:
-      "A website takes you on a journey through the realm of cartoons, offering a visual feast of high-quality animation and a design that adapts seamlessly to any device.designed with a user-friendly interface that ensures a delightful browsing experience.",
+      "A cartoon-themed showcase site with animated sections and a layout that works on any device.",
     toolkit: [
       {
         src: "https://i.ibb.co/yXxpkMk/CSS.webp",
@@ -1238,7 +1791,7 @@ export const personalProjects: ProjectData[] = [
     ],
     keyObjectives: [
       "Build a cartoon-themed showcase site with high-quality animation.",
-      "Ensure the design adapts seamlessly to any device.",
+      "Make the design work on any device.",
     ],
     challengesSolved: [
       "Balanced animation-heavy visuals with a consistently user-friendly interface.",
@@ -1255,7 +1808,7 @@ export const personalProjects: ProjectData[] = [
       {
         icon: ResponsiveIcon,
         title: "Adaptive Design",
-        description: "A layout that adapts seamlessly to any device.",
+        description: "A layout that works on any device.",
       },
     ],
     keyOutcomes: [
@@ -1263,8 +1816,9 @@ export const personalProjects: ProjectData[] = [
       "Practiced pairing vanilla JS animation with responsive CSS.",
     ],
   },
+  // HTML CSS PROJECT
   {
-    id: 217,
+    id: 221,
     type: "Html & CSS & JS",
     category: "personal",
     title: "Dashboard",
@@ -1272,7 +1826,7 @@ export const personalProjects: ProjectData[] = [
     url: "https://dashboard-six-sigma-64.vercel.app/",
     githubLink: "https://github.com/ANT0NI0US/Dashboard",
     description:
-      "My first HTML and CSS project is a sleek and responsive dark-mode dashboard. It features an intuitive layout with cards, offering easy navigation through various sections such as Dashboard, Settings, Profile, Projects, Courses, Friends, Files, and Plans. The design is fully responsive, adapting smoothly to different screen sizes, and includes fluid animations that enhance the user experience throughout the project.",
+      "My first HTML and CSS project: a responsive dark-mode dashboard with a card-based layout covering Dashboard, Settings, Profile, Projects, Courses, Friends, Files, and Plans sections, with animated transitions throughout.",
     toolkit: [
       {
         src: "https://i.ibb.co/yXxpkMk/CSS.webp",
@@ -1285,7 +1839,7 @@ export const personalProjects: ProjectData[] = [
     ],
     keyObjectives: [
       "Build a sleek, responsive dark-mode admin dashboard layout.",
-      "Cover multiple sections — Dashboard, Settings, Profile, Projects, Courses, Friends, Files, Plans — with easy navigation.",
+      "Cover multiple sections (Dashboard, Settings, Profile, Projects, Courses, Friends, Files, Plans) with easy navigation.",
     ],
     challengesSolved: [
       "Organized eight distinct sections into one coherent, navigable dashboard layout.",
@@ -1361,9 +1915,9 @@ export const personalProjects: ProjectData[] = [
   //   ],
   // },
 
-  // GAMES
+  // GAMES PROJECTS
   {
-    id: 218,
+    id: 222,
     type: "Games",
     category: "personal",
     title: "The Memory",
@@ -1371,7 +1925,7 @@ export const personalProjects: ProjectData[] = [
     url: "https://memory-game-two-pink.vercel.app/",
     githubLink: "https://github.com/ANT0NI0US/Memory-Game",
     description:
-      "A captivating game that puts your memory skills to the test! Tailor your experience by choosing the number of blocks and time limit, then immerse yourself in the challenge. Memorize the block positions, match pairs within the set time, and earn a congratulatory message upon success. If the clock runs out or mistakes are made receive a friendly 'Try Again' prompt ensuring you have another shot at triumph. Personalize your gaming journey by submitting your name and track your progress with a persistent scoreboard counting the number of wrong attempts across sessions.",
+      "A memory-matching game. Set the number of blocks and the time limit, then memorize the block positions and match pairs before time runs out. A correct run shows a success message; running out of time or making mistakes shows a 'Try Again' prompt. Players submit their name, and a persistent scoreboard tracks wrong attempts across sessions.",
     toolkit: [
       {
         src: "https://i.ibb.co/yXxpkMk/CSS.webp",
@@ -1420,11 +1974,12 @@ export const personalProjects: ProjectData[] = [
     ],
     keyOutcomes: [
       "Delivered a fully playable, replayable memory game with persistent scoring.",
-      "Practiced state-machine thinking — setup, play, win/lose — in vanilla JavaScript.",
+      "Practiced state-machine thinking (setup, play, win or lose) in vanilla JavaScript.",
     ],
   },
+  // GAMES PROJECTS
   {
-    id: 219,
+    id: 223,
     type: "Games",
     category: "personal",
     title: "Hangman",
@@ -1432,7 +1987,7 @@ export const personalProjects: ProjectData[] = [
     url: "https://hangman-game-liard-nu.vercel.app/",
     githubLink: "https://github.com/ANT0NI0US/Hangman-Game",
     description:
-      "A thrilling word-guessing game that keeps you on the edge of your seat with random words from diverse categories like people, countries, movies, and programming. Challenge your vocabulary and deduction skills as you try to guess the word before the hangman is fully drawn. With each incorrect guess, the suspense intensifies.",
+      "A word-guessing game with random words from categories including people, countries, movies, and programming. Each incorrect guess adds another part to the hangman drawing.",
     toolkit: [
       {
         src: "https://i.ibb.co/yXxpkMk/CSS.webp",
@@ -1474,8 +2029,9 @@ export const personalProjects: ProjectData[] = [
       "Practiced core vanilla-JS game-state logic: guesses, categories, win/lose.",
     ],
   },
+  // GAMES PROJECTS
   {
-    id: 220,
+    id: 224,
     type: "Games",
     category: "personal",
     title: "Quiz",
@@ -1483,7 +2039,7 @@ export const personalProjects: ProjectData[] = [
     url: "https://quiz-game-lilac-eight.vercel.app/",
     githubLink: "https://github.com/ANT0NI0US/Quiz",
     description:
-      "A dynamic website that puts you in the driver's seat of your quiz experience! Whether you're exploring HTML or CSS, each question is at your fingertips, ready to challenge your knowledge. Once you select a question, the clock starts ticking, giving you a tight 10 seconds to provide your answer. Finish the quiz and receive immediate feedback. If you achieve a perfect score, the message will cheerfully declare 'Perfect!' If you fall between 5 and the maximum score of 10, you'll be commended with a positive 'Good' message. However, if your score dips below 5",
+      "A timed HTML/CSS quiz. Each question runs on a 10-second clock, and the final score gets tiered feedback: 'Perfect!' for a perfect score, 'Good' for 5 to 9, and encouragement to try again below 5.",
     toolkit: [
       {
         src: "https://i.ibb.co/yXxpkMk/CSS.webp",

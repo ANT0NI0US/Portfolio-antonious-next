@@ -16,8 +16,8 @@ export default function Footer() {
           {/* MY LOGO */}
           <Logo loading="lazy" />
 
-          {/* FRONTEND DEVELOPER */}
-          <span className="text-xl font-extrabold">Frontend Developer</span>
+          {/* FULL STACK DEVELOPER */}
+          <span className="text-xl font-extrabold">Full Stack Developer</span>
 
           {/* CAPTION */}
           <p className="text-light/70 w-full text-sm sm:w-[70%]">

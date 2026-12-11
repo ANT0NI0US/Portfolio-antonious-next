@@ -5,9 +5,9 @@ import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const currentUrl = "https://antonious-nasr-kamel-portfolio.vercel.app/";
-  const title = "Antonious Nasr | Frontend Developer";
+  const title = "Antonious Nasr | Full Stack Developer";
   const description =
-    "Frontend Developer specializing in React, Next.js, Tailwind CSS & TypeScript. 3+ years of experience building scalable, high-performance web applications.";
+    "Full Stack Developer (MERN) specializing in React, Next.js, Node.js, Express, and MongoDB. 3+ years of experience building scalable, high-performance web applications end to end.";
   const image =
     "https://res.cloudinary.com/dnekgcumk/image/upload/v1747723827/Group_5_rexbzl.png";
 
@@ -29,12 +29,19 @@ export async function generateMetadata(): Promise<Metadata> {
 
     keywords: [
       "Antonious Nasr",
+      "Full Stack Developer",
+      "MERN Stack Developer",
       "Frontend Developer",
+      "Backend Developer",
       "React Developer",
       "Next.js Developer",
+      "Node.js Developer",
       "Next.js",
       "React.js",
       "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
       "Javascript",
       "HTML5",
       "CSS3",
@@ -83,7 +90,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Antonious Nasr",
-  jobTitle: "Frontend Developer",
+  jobTitle: "Full Stack Developer",
   url: "https://antonious-nasr-kamel-portfolio.vercel.app/",
   image:
     "https://res.cloudinary.com/dnekgcumk/image/upload/v1777467024/Antonious_Nasr_Frontend_developer_gidlhi.webp",

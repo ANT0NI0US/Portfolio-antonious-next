@@ -18,11 +18,11 @@ export default function Responsibilities({
       }}
       data={responsibilitiesData}
       firstImage={{
-        src: "https://i.ibb.co/bR64MC8J/responsibilities-01.webp",
+        src: "https://i.ibb.co/1GcvKNRK/my-role-one.png",
         alt: "Responsibilities illustration",
       }}
       secondImage={{
-        src: "https://i.ibb.co/ccN7T46f/responsibilities-02.webp",
+        src: "https://i.ibb.co/BHk15dsR/my-role-two.png",
         alt: "Responsibilities illustration",
       }}
       secondSectionImageOrder="right"

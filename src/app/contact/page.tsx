@@ -10,13 +10,13 @@ import type { Metadata } from "next";
 export const metadata: Metadata = buildMetadata({
   title: "Antonious Nasr | Contact",
   description:
-    "Get in touch to discuss a project, a freelance opportunity, or a frontend development question — usually a reply within 24 hours.",
+    "Get in touch to discuss a project, a freelance opportunity, or a full-stack development question. Usually a reply within 24 hours.",
   path: "/contact",
   keywords: [
     "Contact Antonious Nasr",
-    "Hire Frontend Developer",
+    "Hire Full Stack Developer",
     "Freelance React Developer",
-    "Frontend Developer Egypt",
+    "Full Stack Developer Egypt",
     "Get In Touch",
   ],
 });
@@ -29,7 +29,7 @@ export default function Contact() {
       <PageHero
         eyebrow="contact"
         title="Let's Build Something Great"
-        description="Whether it's design, development, or advice, I'm here to help. Send me a note and let's start a conversation."
+        description="Whether it's design, development, or advice, send me a note and I'll get back to you."
         crumbs={CRUMBS}
       />
 

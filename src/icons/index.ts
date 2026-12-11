@@ -51,7 +51,6 @@ export { default as UsersIcon } from "./UsersIcon";
 export { default as VideoIcon } from "./VideoIcon";
 export { default as WhatsappIcon } from "./WhatsappIcon";
 export { default as LinkedInIcon } from "./LinkedInIcon";
-export { default as CvIcon } from "./CvIcon";
 export { default as DoubleArrowIcon } from "./DoubleArrowIcon";
 export { default as DarkModeIcon } from "./DarkModeIcon";
 export { default as AnimationIcon } from "./AnimationIcon";

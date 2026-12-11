@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = buildMetadata({
   title: "Antonious Nasr | Services",
   description:
-    "Frontend development services — web app development, SEO, UI/UX implementation, performance optimization, and more.",
+    "Full-stack development services — web app development, Node.js APIs, SEO, UI/UX implementation, performance optimization, and more.",
   path: "/services",
   keywords: [
     "Frontend Development Services",
@@ -33,7 +33,7 @@ export default function Services() {
       <PageHero
         eyebrow="services"
         title="The Ease-Service Process"
-        description="Frontend development services designed around your product — from first line of code to post-launch support."
+        description="Full-stack development built around your product, from the first commit through the support that comes after launch."
         crumbs={CRUMBS}
       />
 

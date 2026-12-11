@@ -17,13 +17,22 @@ const allProjects = [
 ];
 
 const SOURCE_OPTIONS = ["All", "Smart Gate", "Création", "Personal"];
-const TYPE_OPTIONS = ["All", "React", "Html & CSS & JS", "Games"];
+const TYPE_OPTIONS = [
+  "All",
+  "React",
+  "Next.js",
+  "Html & CSS & JS",
+  "Games",
+  "Node.js",
+];
 
 const SOURCE_TO_CATEGORY: Record<string, string> = {
   "Smart Gate": "smartGate",
   Création: "creation",
   Personal: "personal",
 };
+
+const FEATURED_IDS: number[] = [201, 202, 1, 100, 101, 102, 203, 3, 4, 205];
 
 export default function ProjectsGrid() {
   const [source, setSource] = useState("All");
@@ -40,6 +49,15 @@ export default function ProjectsGrid() {
 
     if (source === "Personal" && type !== "All") {
       list = list.filter((p) => "type" in p && p.type === type);
+    }
+
+    if (source === "All" && type === "All") {
+      const featuredSet = new Set(FEATURED_IDS);
+      const featured = FEATURED_IDS.map((id) =>
+        list.find((p) => p.id === id),
+      ).filter((p): p is (typeof list)[number] => Boolean(p));
+      const rest = list.filter((p) => !featuredSet.has(p.id));
+      list = [...featured, ...rest];
     }
 
     return list;

@@ -11,14 +11,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = buildMetadata({
   title: "Antonious Nasr | About",
   description:
-    "Frontend Developer based in Alexandria, Egypt — why clients and teams pick me, and the path that led here.",
+    "Full Stack Developer based in Alexandria, Egypt. Here's why clients and teams pick me, and the path that led here.",
   path: "/about",
   keywords: [
     "Antonious Nasr",
-    "Frontend Developer About",
+    "Full Stack Developer About",
     "React Developer",
     "Next.js Developer",
-    "Frontend Developer Egypt",
+    "Full Stack Developer Egypt",
   ],
 });
 

@@ -5,12 +5,12 @@ const LINES = [
   {
     prompt: "whoami",
     output:
-      "Frontend Developer who ships fast, accessible, bilingual products.",
+      "Full Stack (MERN) Developer who ships fast, accessible, bilingual products, frontend and backend.",
   },
   {
     prompt: "cat mission.txt",
     output:
-      "Turn ambitious ideas into interfaces people enjoy using — and that Google actually finds.",
+      "Turn ambitious ideas into interfaces people enjoy using, and that Google actually finds.",
   },
   {
     prompt: "./why-hire-me --summary",

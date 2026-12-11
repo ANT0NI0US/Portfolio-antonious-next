@@ -23,7 +23,7 @@ export default function KeyOutcomes({
               className="from-main/65 to-primary/25 border-primary/18 flex min-h-[100px] flex-row gap-2.5 rounded-md border bg-gradient-to-br from-80% p-4 sm:min-h-[150px] sm:flex-col sm:gap-2"
             >
               <span className="text-primary text-2xl font-semibold">
-                0{index + 1}
+                {String(index + 1).padStart(2, "0")}
               </span>
               <p className="text-light/65 text-xs leading-relaxed">{item}</p>
             </li>

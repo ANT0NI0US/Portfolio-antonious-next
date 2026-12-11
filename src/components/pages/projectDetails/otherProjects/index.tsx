@@ -11,6 +11,8 @@ export default function OtherProjects({
   subTitle,
   otherProjects,
 }: OtherProjectsProps) {
+  if (otherProjects.length === 0) return null;
+
   return (
     <section className="border-y-light/5 border-y py-5 sm:py-10">
       <div className="container">

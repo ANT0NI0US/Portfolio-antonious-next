@@ -4,12 +4,9 @@ export default function Identity() {
   return (
     <div>
       <p className="text-light/70 mt-5 text-base leading-8 first-letter:font-mono first-letter:text-4xl first-letter:font-bold first-letter:drop-shadow-md md:text-lg md:leading-9 first-letter:md:text-5xl">
-        I am dedicated to crafting immersive and user-focused digital
-        experiences that leave a lasting impact. With a keen eye for design and
-        a passion for creating seamless functionality, I transform ideas into
-        interactive, visually engaging realities. My approach combines
-        creativity, precision, and a deep commitment to delivering exceptional
-        results.
+        I build full-stack products end to end: a React/Next.js interface on
+        top of a Node.js/Express API and MongoDB database underneath. I care
+        about the details on both sides of that stack.
       </p>
 
       {/* PHOTO — bracket framed, tied to the "code" identity */}
@@ -17,7 +14,7 @@ export default function Identity() {
         <div className="border-light/10 bg-secondary size-28 shrink-0 overflow-hidden rounded-full border">
           <Image
             src="https://res.cloudinary.com/dnekgcumk/image/upload/v1777467024/Antonious_Nasr_Frontend_developer_gidlhi.webp"
-            alt="Antonious Nasr — Frontend Developer profile"
+            alt="Antonious Nasr — Full Stack Developer profile"
             loading="lazy"
             decoding="async"
             width="200"
