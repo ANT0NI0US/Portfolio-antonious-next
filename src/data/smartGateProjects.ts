@@ -23,8 +23,8 @@ import {
   PaymentIcon,
   ResponsiveIcon,
   SeoOptimizationIcon,
+  ShieldUserIcon,
   SpeedIcon,
-  TextEditorIcon,
   UserClockIcon,
   WorkFlowIcon,
   KeyIcon,
@@ -40,22 +40,33 @@ export const smartGateProjects: ProjectData[] = [
     id: 1,
     title: "Learning Management System (LMS)",
     description:
-      "Engineered a multi-admin educational platform connecting students and administrators for efficient management of course materials, books, announcements, and schedules.",
+      "A large-scale learning management platform built for Al-Azhar's faculties: course materials, announcements, and schedules for students and administrators, with every college running on its own database by design and access separated explicitly by role at every level. A public-facing faculty site (departments, postgraduate programs, the high-vacation program, and the college magazine) is the front door — one login then routes straight into your own dashboard, whether that's admin, student, or the dedicated 'Taheil' (تأهيل) student track, which also covers exam-hall scheduling, attendance reports, bulk results upload, and real Fawry-gateway tuition payments. Shipped as one combined build covering all three dashboards plus three standalone role-only builds for deployments that only needed a single role.",
     category: "smartGate",
     stack: ["React.js", "JavaScript", "Tailwind CSS"],
     languages: ["Arabic", "English"],
     imgUrl: "https://i.ibb.co/QFfkQ4y7/LMS.webp",
     keyObjectives: [
       "Build a scalable and secure digital learning platform to serve over 10,000 users including students and admins.",
-      "Streamline educational asset management (books, content, schedules) in one centralized system.",
-      "Ensure secure usage through fine-grained role-based access.",
+      "Give each Al-Azhar college its own database by design, so one college's content, users, and administration stay fully isolated from another's.",
+      "Streamline educational asset management (books, content, schedules) in one centralized system per college.",
+      "Enforce explicit, unambiguous role-based access at every level, from the college down to individual content.",
       "Improve operational workflows and reduce manual overhead for educational administrators.",
+      "Route each logged-in user straight from the public faculty site into their own dashboard — admin, student, or Taheil student — from one login.",
+      "Let students pay tuition and fees directly through Fawry from their own dashboard, with real-time payment-status checks.",
+      "Give admins a system to schedule exams, assign exam halls, and track attendance without paper records.",
+      "Replace manual, paper-based grade entry with bulk CSV results upload per study group.",
     ],
     challengesSolved: [
-      "Achieved complete access security via strict role separation and permission validation.",
+      "Designed a per-college database architecture instead of one shared database, so each college (its council, deans, academic departments, and magazine) manages its own content and users independently, with no cross-college data leakage possible.",
+      "Achieved complete access security via strict role separation and permission validation, explicit enough that a user's exact permissions were never ambiguous.",
       "Structured large volumes of course content dynamically based on academic roles and levels.",
       "Reduced performance bottlenecks by efficiently fetching and caching data using TanStack Query.",
       "Ensured accessibility and performance consistency across devices through responsive UI implementation.",
+      "Integrated Fawry as the real payment gateway: requesting a merchant payment reference, surfacing the Fawry service-code instructions to the student, and polling payment status until it clears.",
+      "Modeled exam-hall assignment as its own admin-managed resource (exam schedules, exam places, and test halls), so students could look up exactly where and when to sit each exam.",
+      "Built bulk CSV grade/result imports per study group instead of single-record entry, with validated upload feedback.",
+      "Maintained one combined, all-roles build and three separate role-only builds (admin, student, taheil-student) from the same feature set, instead of forking the codebase per deployment.",
+      "Translated the public faculty site and every dashboard into Arabic and English with i18next, though the language-switcher control itself was never surfaced in the UI.",
     ],
     responsibilities: [
       "Led frontend development using React.js and Tailwind CSS, implementing clean and scalable UI components.",
@@ -67,6 +78,11 @@ export const smartGateProjects: ProjectData[] = [
       "Participated in sprint planning and daily stand-ups to ensure alignment and timely delivery of tasks.",
       "Implemented responsive design across all major devices and screen sizes.",
       "Helped digitize traditional paper-based workflows into a modern web-based system, minimizing manual paperwork and ensuring structured data flow.",
+      "Built the public faculty pages — departments, college units, postgraduate programs, high-vacation program, college magazine, and management speeches — as the entry point ahead of login.",
+      "Built the exam-schedule, exam-place/hall, and attendance-report admin features end to end, each with its own filtering and CRUD screens.",
+      "Implemented the student-facing Fawry payment flow: requesting a payment reference, showing the Fawry service-code instructions, and checking payment status with TanStack Query.",
+      "Built the bulk results-upload feature (CSV import per study group) and the student-facing results/grade views.",
+      "Maintained three standalone role-only builds (admin, student, taheil-student) alongside the combined build, sharing the same feature folders across all four codebases.",
     ],
     keyOutcomes: [
       "25% improvement in workflow efficiency reported by school admins.",
@@ -75,6 +91,8 @@ export const smartGateProjects: ProjectData[] = [
       "Enabled the system to be reused for other institutions within the organization with minimal modifications.",
       "Project delivered on time and within scope, adopted as the default LMS solution internally.",
       "Successfully transitioned from paper-based processes to a fully digital system, enhancing organization, traceability, and eco-friendliness.",
+      "Delivered a real, in-production Fawry payment integration handling actual student tuition payments, not a mocked gateway.",
+      "Shipped four separate deployable builds (one combined, three role-only) from a single shared feature set.",
     ],
     toolkit: [
       {
@@ -131,9 +149,15 @@ export const smartGateProjects: ProjectData[] = [
     keyFeatures: [
       {
         icon: AdminControlIcon,
-        title: "Role-Based Access Control (RBAC)",
+        title: "Explicit Role-Based Access Control (RBAC)",
         description:
-          "Implemented a fully secure RBAC system that strictly separates permissions between admins and students, eliminating unauthorized access.",
+          "A fully secure RBAC system with no ambiguous permissions: admins and students are strictly separated at every level, eliminating unauthorized access.",
+      },
+      {
+        icon: ComponentsIcon,
+        title: "Per-College Database Isolation",
+        description:
+          "Every Al-Azhar college runs on its own database by design, so one college's users and content stay fully isolated from another's instead of sharing one pool of data.",
       },
       {
         icon: OpenFolderIcon,
@@ -142,10 +166,40 @@ export const smartGateProjects: ProjectData[] = [
           "Enabled the upload and organization of educational content (books, PDFs, videos) categorized by course and academic level.",
       },
       {
-        icon: CalendarIcon,
-        title: "Schedule Management System",
+        icon: KeyIcon,
+        title: "Public Site, One Login, Role-Routed Dashboard",
         description:
-          "Developed tools to manage and visualize class schedules, assignments, and due dates — accessible by both roles with respective permissions.",
+          "A public faculty site (departments, postgraduate programs, high-vacation program, college magazine) is the front door — one login routes straight into your own dashboard: admin, student, or the dedicated Taheil student track.",
+      },
+      {
+        icon: CalendarIcon,
+        title: "Exam & Schedule Management",
+        description:
+          "Manage and visualize class schedules, assignments, and due dates, plus dedicated exam-hall scheduling and assignment so students know exactly where and when to sit each exam.",
+      },
+      {
+        icon: PaymentIcon,
+        title: "Fawry Tuition Payments",
+        description:
+          "Students request a Fawry payment reference and pay tuition via the real Fawry service-code flow, with live payment-status polling.",
+      },
+      {
+        icon: UserClockIcon,
+        title: "Attendance Reports",
+        description:
+          "Admins track and export student attendance reports per course, with PDF export for records.",
+      },
+      {
+        icon: ExportFileIcon,
+        title: "Bulk Results Upload",
+        description:
+          "Admins bulk-import exam results via CSV per study group, instead of entering grades one at a time.",
+      },
+      {
+        icon: WorkFlowIcon,
+        title: "One Combined Build, Three Role-Only Builds",
+        description:
+          "Shipped as a single app covering admin, student, and taheil-student dashboards, plus three separate standalone builds for deployments that needed only one role.",
       },
       {
         icon: ResponsiveIcon,
@@ -303,12 +357,14 @@ export const smartGateProjects: ProjectData[] = [
       "Introduced dynamic staff tracking and scheduling, improving visibility and reducing human error in shift assignments.",
       "Reduced internal delays and manual processes by 40% through process automation and real-time data syncing.",
       "Adapted to domain-specific problems like high-volume transaction management and inventory accuracy across different branches.",
+      "Wired two real-time channels, SignalR and Socket.IO, so order status and staff activity update live across every open screen instead of waiting on a page refresh.",
     ],
     responsibilities: [
       "Led frontend development using React with Redux for complex state flows and Chakra UI for a clean, accessible interface.",
       "Built interfaces for POS systems, staff schedules, transaction logs, and inventory dashboards — each with modular components.",
       "Designed role-based dashboards with distinct permissions and views for admins, cashiers, and waitstaff.",
       "Integrated external APIs for payment methods and data syncing across branches.",
+      "Built exportable reports (Excel, CSV, and PDF) for sales, inventory, and staff data using xlsx, react-csv, and jsPDF.",
       "Focused on performance optimization and responsive design to ensure usability across tablets, kiosks, and desktops.",
     ],
     keyOutcomes: [
@@ -363,6 +419,11 @@ export const smartGateProjects: ProjectData[] = [
         url: "https://react-hook-form.com/",
         alt: "react-hook-form",
       },
+      {
+        src: "https://i.ibb.co/HfnF8CFt/i18n.webp",
+        url: "https://react.i18next.com/",
+        alt: "react-i18next",
+      },
     ],
     keyFeatures: [
       {
@@ -393,7 +454,7 @@ export const smartGateProjects: ProjectData[] = [
         icon: AnalyticsIcon,
         title: "Advanced Analytics",
         description:
-          "Visual reports on sales, transactions, customer behavior, and more.",
+          "Visual reports on sales, transactions, customer behavior, and more, exportable to Excel, CSV, or PDF.",
       },
       {
         icon: CloudIcon,
@@ -413,7 +474,7 @@ export const smartGateProjects: ProjectData[] = [
     id: 4,
     title: "Invoice Management System",
     description:
-      "Built a hierarchical platform for managing products, customers, and invoices, complete with user roles, branch management, and secure permissions. Streamlined invoice handling across multi-branch operations.",
+      "Built an e-invoice platform for managing products, customers, and invoices, with QR-coded invoices, PDF and Excel export, user roles, branch management, and secure permissions. Streamlined invoice handling across multi-branch operations.",
     category: "smartGate",
     stack: ["React.js", "JavaScript", "Tailwind CSS"],
     languages: ["Arabic", "English"],
@@ -430,11 +491,13 @@ export const smartGateProjects: ProjectData[] = [
       "Solved role conflict issues by architecting a secure multi-role access control system using Redux.",
       "Reduced UI complexity and improved usability by structuring reusable form components for dynamic invoice rows, product selectors, and customer inputs.",
       "Ensured consistent state synchronization across modules (invoices, clients, products) using Redux and a normalized store structure",
+      "Generated a scannable QR code on every invoice, matching the e-invoice format Egyptian tax compliance expects, instead of a plain printed document.",
     ],
     responsibilities: [
       "Designed and developed the entire frontend using React and Tailwind CSS, adhering to scalability best practices.",
       "Managed global state using Redux Toolkit, including slices for users, invoices, products, and permissions.",
       "Built dynamic and validated forms for invoice creation, customer selection, and product assignment.",
+      "Generated QR-coded, exportable invoices (PDF via jsPDF and html2canvas, data export via xlsx) and charted invoice trends with ApexCharts.",
       "Integrated conditional logic for role-based UI rendering (e.g., hiding admin-only sections from sales users).",
       "Applied component-level optimization strategies to enhance render performance.",
       "Implemented responsive design across all major devices and screen sizes.",
@@ -542,6 +605,12 @@ export const smartGateProjects: ProjectData[] = [
         description:
           "Monitor invoice states (draft, sent, paid, overdue) for better workflow visibility.",
       },
+      {
+        icon: ExportFileIcon,
+        title: "QR-Coded, Exportable Invoices",
+        description:
+          "Every invoice carries a scannable QR code and exports to PDF or Excel, with ApexCharts visualizing invoice trends.",
+      },
     ],
   },
   {
@@ -568,9 +637,9 @@ export const smartGateProjects: ProjectData[] = [
     responsibilities: [
       "Designed and developed the frontend UI using React and Tailwind CSS, tailored for both user types (B2C).",
       "Implemented role-based rendering and routing logic to distinguish between client and owner dashboards.",
-      "Developed a reusable real-time chat component integrated across multiple views.",
+      "Developed a reusable real-time chat component with react-chat-elements, integrated across multiple views over a SignalR connection.",
       "Created booking forms, availability calendars, and admin dashboards for schedule and payment tracking.",
-      "Collaborated with backend developers to ensure secure data flow and real-time syncing (likely via sockets or polling).",
+      "Collaborated with backend developers to keep SignalR data flow secure and in sync across both client and owner views.",
       "Communicated directly with product owners and design stakeholders to align on business and UI requirements.",
       "Collaborated with a cross-functional team including frontend developers, backend developers (.NET/SQL), UI/UX designers (Figma), data analysts, and project managers to deliver key features.",
       "Converted Figma designs into high-performance, pixel-perfect React components.",
@@ -649,7 +718,7 @@ export const smartGateProjects: ProjectData[] = [
         icon: ChatIcon,
         title: "Live Chat / Messaging",
         description:
-          "Instant messaging system enabling quick confirmations and efficient support handling.",
+          "A SignalR-powered chat built with react-chat-elements, enabling quick confirmations and efficient support handling.",
       },
       {
         icon: CalendarIcon,
@@ -1018,28 +1087,29 @@ export const smartGateProjects: ProjectData[] = [
       "Build a dynamic form system to support marketing operations for clinics and influencers.",
     ],
     challengesSolved: [
-      "Worked with new libraries and unfamiliar tools such as React Flow (for visual flows) and React Quill (for rich text editing), learning them from scratch and integrating them seamlessly.",
-      "Built a dynamic form builder that supports conditional rendering and input validation based on configuration.",
+      "Built a dynamic form builder that supports conditional rendering and input validation based on configuration, with Formik and Yup handling the validation logic.",
       "Managed complex state updates and syncing between different form stages using Redux and custom hooks.",
-      "Solved layout issues for printable reports (optimized for A4), ensuring all data fits cleanly in PDF export.",
+      "Solved layout issues for printable reports (optimized for A4), ensuring all data fits cleanly when exported with react-to-print.",
       "Developed an admin vs. influencer separation logic, allowing each user role to access and edit different fields dynamically.",
       "Handled deep form nesting and error management, especially with dynamically added inputs.",
+      "Validated international phone numbers correctly across locales using libphonenumber-js, instead of a plain text field.",
+      "Protected the public-facing marketing form from bot submissions with Google reCAPTCHA.",
     ],
     responsibilities: [
-      "Developed the dashboard UI and marketing form builder from the ground up using React.js and Tailwind CSS.",
-      "Integrated React Flow to visually display marketing flows and user journeys.",
-      "Customized React Quill for rich text entry with tailored formatting options and field validations.",
-      "Designed reusable and flexible form components that support various input types, conditions, and styles.",
+      "Developed the dashboard UI (Chakra UI) and the public marketing form (Material UI) from the ground up using React.js and Tailwind CSS.",
+      "Built a guided intake chatbot on the public marketing form with react-simple-chatbot, so leads fill it out conversationally instead of facing a long form.",
+      "Designed reusable and flexible form components that support various input types, conditions, and styles, validated with Formik and Yup.",
       "Ensured state persistence across form steps using Redux Toolkit and form-driven configuration files.",
       "Handled route-based logic to differentiate form visibility and access control based on user role (admin/influencer).",
       "Created a summary table that dynamically calculates percentages based on traffic and performance.",
-      "Built a multi-section layout that’s printable and exportable as PDF using print-specific Tailwind classes.",
+      "Built a multi-section layout, printable and exportable as PDF with react-to-print.",
+      "Added a slick-carousel showcase to the marketing form's landing content.",
     ],
     keyOutcomes: [
       "Delivered a highly flexible form builder system used by marketers and clinics with zero need for dev intervention.",
       "Reduced manual setup time for campaigns by 60% through reusable form templates.",
-      "Successfully incorporated new tools (like React Flow and React Quill) to enhance functionality and UX.",
-      "Enabled team members to visualize flow logic, improving internal marketing strategy discussions.",
+      "Replaced a plain intake form with a guided chatbot flow, making lead capture feel conversational instead of like paperwork.",
+      "Cut spam and junk submissions with reCAPTCHA, so the leads reaching the dashboard are real.",
       "Ensured marketing data was clear, clean, and print-ready, which improved client reporting and delivery.",
     ],
     toolkit: [
@@ -1068,13 +1138,18 @@ export const smartGateProjects: ProjectData[] = [
         url: "https://chakra-ui.com/",
         alt: "chakra Ui",
       },
+      {
+        src: "https://i.ibb.co/D1CfTmc/material-ui.webp",
+        url: "https://mui.com/",
+        alt: "Material UI",
+      },
     ],
     keyFeatures: [
       {
         icon: FormIcon,
         title: "Dynamic Form System",
         description:
-          "Allows administrators to create, edit, and preview custom marketing forms.",
+          "Allows administrators to create, edit, and preview custom marketing forms, validated with Formik and Yup.",
       },
       {
         icon: AdminControlIcon,
@@ -1083,14 +1158,15 @@ export const smartGateProjects: ProjectData[] = [
       },
       {
         icon: WorkFlowIcon,
-        title: "Visual Flow Integration",
+        title: "Guided Chatbot Intake",
         description:
-          "Uses React Flow to map out marketing user journeys visually.",
+          "A react-simple-chatbot flow walks leads through the marketing form conversationally instead of a long static form.",
       },
       {
-        icon: TextEditorIcon,
-        title: "Rich Text Support",
-        description: "Embedded React Quill editor for flexible content input.",
+        icon: ShieldUserIcon,
+        title: "Spam-Protected Submissions",
+        description:
+          "Google reCAPTCHA on the public form keeps bot traffic out of the lead data.",
       },
       {
         icon: SpeedIcon,
@@ -1101,13 +1177,13 @@ export const smartGateProjects: ProjectData[] = [
       {
         icon: ResponsiveIcon,
         title: "Responsive & Print-Ready Design",
-        description: "Optimized for both screen and PDF/A4 printing.",
+        description: "Optimized for screen and exportable as PDF with react-to-print.",
       },
       {
         icon: ComponentsIcon,
         title: "Component Reusability",
         description:
-          "Built highly modular form components to support text, dates, dropdowns, and more.",
+          "Built highly modular form components to support text, dates, dropdowns, phone numbers, and more.",
       },
       {
         icon: MultiStepIcon,
@@ -1183,11 +1259,6 @@ export const smartGateProjects: ProjectData[] = [
         src: "https://i.ibb.co/HfnF8CFt/i18n.webp",
         url: "https://react.i18next.com/",
         alt: "react-i18next",
-      },
-      {
-        src: "https://i.ibb.co/YjQBNWh/vite.webp",
-        url: "https://vite.dev/",
-        alt: "vite",
       },
     ],
     keyFeatures: [

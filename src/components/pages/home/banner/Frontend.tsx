@@ -1,8 +1,14 @@
 export default function Frontend() {
   return (
-    <div className="before-content flexCenter relative mx-auto w-fit">
-      <span className="text-2xl font-bold tracking-[10px] uppercase mix-blend-difference lg:text-4xl xl:text-6xl 2xl:text-7xl">
-        Frontend Developer
+    <div className="flex items-center gap-3">
+      <div className="before-content relative flex w-fit items-center">
+        <span className="text-light mix-blend-difference text-xs font-bold tracking-[0.2em] uppercase sm:text-sm">
+          Full Stack Developer
+        </span>
+      </div>
+      <span aria-hidden="true" className="bg-light/25 h-3.5 w-px" />
+      <span className="text-primary font-mono text-xs tracking-[6px] uppercase sm:text-sm">
+        MERN Stack
       </span>
     </div>
   );

@@ -29,8 +29,37 @@ export const techSkills = [
     ],
   },
   {
+    title: "Backend & APIs",
+    description: [
+      "Node.js",
+      "Express.js",
+      "Mongoose",
+      "REST API Design",
+      "GraphQL",
+      "Socket.IO (WebSockets)",
+      "JWT Authentication",
+      "Google OAuth",
+      "Zod Validation",
+      "Joi Validation",
+      "Redis",
+      "Rate Limiting",
+      "Multer (File Uploads)",
+      "Nodemailer",
+      "Helmet",
+      "AWS S3",
+      "Cloudinary",
+      "Firebase Cloud Messaging",
+      "Argon2 / bcrypt Password Hashing",
+      "AES-256 Encryption",
+    ],
+  },
+  {
     title: "Core Languages",
-    description: ["HTML5", "CSS3", "JavaScript (ES6+)", "TypeScript", "JSON"],
+    description: ["HTML5", "CSS3", "JavaScript (ES6+)", "TypeScript"],
+  },
+  {
+    title: "Databases",
+    description: ["MongoDB", "MySQL (Sequelize)", "Firebase", "Supabase"],
   },
   {
     title: "State Management & Data Fetching",
@@ -42,7 +71,6 @@ export const techSkills = [
       "Zustand",
       "Context API",
       "Axios",
-      "REST APIs",
     ],
   },
   {
@@ -52,19 +80,6 @@ export const techSkills = [
       "SEO (Search Engine Optimization)",
       "Debugging (Chrome DevTools, React DevTools)",
     ],
-  },
-  {
-    title: "Code Quality & Maintainability",
-    description: [
-      "Code Refactoring",
-      "Clean Code Principles",
-      "Modular Architecture",
-      "Reusable Components",
-    ],
-  },
-  {
-    title: "Backend & Database",
-    description: ["Firebase", "Supabase"],
   },
   {
     title: "Design & Responsive Development",
@@ -77,14 +92,32 @@ export const techSkills = [
   },
   {
     title: "Version Control & Collaboration",
-    description: ["Git", "GitHub", "Gitlab", "Code Review", "Postman", "NPM"],
+    description: ["Git", "GitHub", "Gitlab", "Code Review"],
   },
   {
     title: "Deployment & Hosting",
-    description: ["Netlify", "Vercel", "Digital Ocean"],
+    description: [
+      "Netlify",
+      "Vercel",
+      "Hostinger",
+      "Digital Ocean",
+      "AWS EC2",
+      "Nginx (Reverse Proxy)",
+      "PM2 Cluster Mode",
+      "GitHub Actions CI/CD",
+    ],
+  },
+  {
+    title: "Code Quality & Maintainability",
+    description: [
+      "Code Refactoring",
+      "Clean Code Principles",
+      "Modular Architecture",
+      "Reusable Components",
+    ],
   },
   {
     title: "Tools & Environment",
-    description: ["VS Code", "Cursor"],
+    description: ["VS Code", "Cursor", "Postman", "NPM"],
   },
 ];

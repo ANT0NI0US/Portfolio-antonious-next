@@ -26,7 +26,13 @@ const allProjects = [
   ...personalProjects,
 ];
 
-const RESOURCE_KEYS = ["url", "githubLink", "video", "documentation"] as const;
+const RESOURCE_KEYS = [
+  "url",
+  "githubLink",
+  "githubLinkFrontend",
+  "video",
+  "documentation",
+] as const;
 
 export function generateStaticParams() {
   return allProjects.map((project) => ({ slug: String(project.id) }));

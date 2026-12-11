@@ -6,13 +6,14 @@ import { MouseEventHandler, ReactNode } from "react";
 const sizeStyles = {
   small: "px-2 py-1 text-xs sm:text-sm",
   medium: "px-3 py-2 text-sm sm:text-base",
+  cta: "px-5 py-3 text-sm sm:text-base",
   large: "px-4 py-3 text-lg sm:text-xl",
   actions: "px-[5px] !text-xs sm:!text-sm !w-fit !border !min-h-[30px]",
 };
 
 const styles = {
   primary: "bg-primary text-secondary border-primary border",
-  secondary: "bg-transparent text-light border-primary border",
+  secondary: "bg-transparent text-light border-light/30 border",
   delete: "bg-error text-light",
   danger: "bg-light text-main",
 };
@@ -30,6 +31,7 @@ interface ButtonProps {
   size?: keyof typeof sizeStyles;
   replace?: boolean;
   href?: string;
+  fullWidth?: boolean;
 }
 
 export default function Button({
@@ -45,11 +47,12 @@ export default function Button({
   size = "medium",
   replace = false,
   href,
+  fullWidth = true,
 }: ButtonProps) {
   const isDisabled = disabled || loading;
 
-  const base = `focus:outline-hidden w-full flexCenter gap-1 rounded-md relative
-   transition-all duration-300 font-bold cursor-pointer text-center
+  const base = `focus:outline-hidden ${fullWidth ? "w-full" : "w-fit"} flexCenter gap-1 rounded-md relative
+   transition-all duration-300 font-semibold cursor-pointer text-center
   ${(disabled || loading) && "cursor-not-allowed! border-main! bg-light/35! text-main!"}`;
 
   const variationStyles = {
@@ -63,7 +66,7 @@ export default function Button({
 
   if (href)
     return (
-      <div className="w-full">
+      <div className={fullWidth ? "w-full" : "w-fit"}>
         <Link
           href={href}
           className={combinedClassName}

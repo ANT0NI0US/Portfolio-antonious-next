@@ -18,14 +18,15 @@ export default function Challenges({
       }}
       data={challengesData}
       firstImage={{
-        src: "https://i.ibb.co/F4Kww0g8/project-details-01.webp",
+        src: "https://i.ibb.co/tpWsS8k3/problem-solving-one.png",
         alt: "Challenges illustration",
       }}
       secondImage={{
-        src: "https://i.ibb.co/sv6Dxbt5/project-details-02.webp",
+        src: "https://i.ibb.co/FLsSCxnT/problem-solving-two.png",
         alt: "Challenges illustration",
       }}
       firstSectionImageOrder="right"
+      secondSectionImageOrder="left"
       listVariant="number"
       gradientPosition="right"
     />

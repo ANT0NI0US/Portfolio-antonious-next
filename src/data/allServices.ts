@@ -3,12 +3,15 @@ import {
   AiIcon,
   AlertIcon,
   AnimationIcon,
+  BuildingIcon,
+  CloudIcon,
   CodeIcon,
   CodeReviewIcon,
   ComponentsIcon,
   DatabaseIcon,
   HeadsetIcon,
   ImageOptimizedIcon,
+  KeyIcon,
   LightBulbIcon,
   ReduxIcon,
   OutlineViewIcon,
@@ -49,11 +52,11 @@ export const allServices: ServiceData[] = [
     icon: CodeIcon,
     title: "Web Application Development",
     description:
-      "Build dynamic and responsive web applications with React.js, Next.js, and modern UI frameworks, ensuring scalability and maintainability.",
+      "Custom React.js and Next.js web applications built around real product requirements, with TypeScript and modern UI tooling throughout.",
     whatsIncluded: [
       "A custom React.js / Next.js application built around your actual product requirements, not a generic template.",
-      "A clean component architecture designed to stay easy to extend as the product grows.",
-      "API integration and a data-fetching layer wired up to your backend or third-party services.",
+      "TypeScript across the codebase, so type errors surface at build time instead of in production.",
+      "Basic on-page SEO and semantic HTML in place from the first build, not added afterward.",
       "Cross-browser, cross-device testing before handover.",
     ],
     process: [
@@ -89,9 +92,9 @@ export const allServices: ServiceData[] = [
       },
     ],
     outcomes: [
-      "A production-ready web app aligned with your actual product goals, not a generic starter.",
+      "A production-ready web app aligned with your actual product goals.",
       "A codebase that's easy to hand off to another developer or team.",
-      "A foundation — structure, performance, responsiveness — that supports future feature growth.",
+      "A foundation solid enough to support feature growth for years, not just the next sprint.",
     ],
     toolkit: [
       {
@@ -117,37 +120,132 @@ export const allServices: ServiceData[] = [
     ],
   },
   {
+    id: 15,
+    category: "Development",
+    proofProjectId: 222,
+    icon: CloudIcon,
+    title: "Backend & API Development",
+    description:
+      "Build secure, production-ready REST (or GraphQL) APIs with Node.js, Express, and MongoDB, with authentication, validation, and data modeling done right from day one.",
+    whatsIncluded: [
+      "A fully documented API, tested in Postman, that a frontend team (or you) can start building against right away.",
+      "File uploads validated by their real content type, not just the extension, stored on S3, Cloudinary, or locally on your own server depending on what fits your setup.",
+      "Bilingual (Arabic/English) API responses when your product needs to serve more than one language.",
+      "Production deployment automated end to end, whether that's a traditional server (EC2 behind Nginx with a GitHub Actions pipeline) or a platform like Vercel.",
+    ],
+    process: [
+      "Map the data model and endpoints against the actual product requirements before writing a single route.",
+      "Build authentication and authorization first, since every other endpoint depends on getting this right.",
+      "Add validation, rate limiting, and error handling as part of each endpoint, not bolted on at the end.",
+      "Document and test every endpoint in Postman before handing it off to a frontend team.",
+    ],
+    keyFeatures: [
+      {
+        icon: KeyIcon,
+        title: "JWT Auth with Refresh Tokens",
+        description:
+          "Access/refresh token flows, plus Google OAuth sign-in, built the same way as in production.",
+      },
+      {
+        icon: ShieldUserIcon,
+        title: "Role-Based Authorization",
+        description:
+          "Middleware-level guards so private endpoints only respond to the right users.",
+      },
+      {
+        icon: AlertIcon,
+        title: "Rate Limiting & Hardening",
+        description:
+          "Redis-backed rate limiting, Helmet, and CORS configured for real-world abuse, not just the happy path.",
+      },
+      {
+        icon: DatabaseIcon,
+        title: "Clean Data Modeling",
+        description:
+          "MongoDB/Mongoose schemas and a repository-pattern data layer that stays easy to query and extend.",
+      },
+    ],
+    outcomes: [
+      "A backend you can hand to a frontend team the same week it's finished, not weeks later after writing the missing docs.",
+      "Security reviewed from day one, so it doesn't need a rebuild before going to production.",
+      "A backend that scales with the product instead of becoming the bottleneck.",
+    ],
+    toolkit: [
+      {
+        src: "https://i.ibb.co/rfymsSbb/nodejs.webp",
+        url: "https://nodejs.org/",
+        alt: "Node.js",
+      },
+      {
+        src: "https://i.ibb.co/pqQysv3/express.webp",
+        url: "https://expressjs.com/",
+        alt: "Express",
+      },
+      {
+        src: "https://i.ibb.co/ycXt5DrS/mongodb.webp",
+        url: "https://www.mongodb.com/",
+        alt: "MongoDB",
+      },
+      {
+        src: "https://i.ibb.co/C3RD0VQ3/redis.webp",
+        url: "https://redis.io/",
+        alt: "Redis",
+      },
+      {
+        src: "https://i.ibb.co/35mF1FJ5/graphql.webp",
+        url: "https://graphql.org/",
+        alt: "GraphQL",
+      },
+      {
+        src: "https://i.ibb.co/VYcJZmTd/cloudinary.webp",
+        url: "https://cloudinary.com/",
+        alt: "Cloudinary",
+      },
+      {
+        src: "https://i.ibb.co/v4ZBRzxC/Amazon-Web-Services.webp",
+        url: "https://aws.amazon.com/",
+        alt: "AWS",
+      },
+      {
+        src: "https://i.ibb.co/PD2LvB8/Typescript.webp",
+        url: "https://www.typescriptlang.org/",
+        alt: "TypeScript",
+      },
+    ],
+  },
+  {
     id: 2,
     category: "Performance & SEO",
     proofProjectId: 101,
     icon: SeoOptimizationIcon,
     title: "SEO Optimization",
     description:
-      "Enhance your website’s visibility on search engines with on-page SEO, performance improvements, and best practices to drive organic traffic.",
+      "Make a site easier for search engines to find and rank, through on-page fixes and real performance improvements.",
     whatsIncluded: [
-      "On-page SEO audit and fixes: meta tags, headings, semantic markup, and structured data.",
+      "On-page SEO audit and fixes: meta tags, headings, and semantic markup.",
+      "Open Graph and Twitter Card tags set up so the link looks right (title, description, image) when it's shared on social media or Slack.",
       "Core Web Vitals and page-speed improvements that directly affect search ranking.",
       "Clean, crawlable routing and sitemap/robots.txt setup.",
       "Per-page metadata (title, description, canonical) instead of one generic tag for the whole site.",
     ],
     process: [
       "Audit the current site for SEO gaps: metadata, structure, performance, and indexability.",
-      "Prioritize fixes by expected impact — quick wins first, deeper structural work after.",
+      "Prioritize fixes by expected impact, tackling quick wins first and deeper structural work after.",
       "Implement fixes directly in the codebase rather than bolt-on plugins.",
       "Verify improvements with Lighthouse and real search-console data where available.",
     ],
     keyFeatures: [
       {
         icon: SeoOptimizationIcon,
-        title: "On-Page SEO Fixes",
+        title: "International & Technical SEO",
         description:
-          "Meta tags, headings, and semantic markup brought up to search-engine best practice.",
+          "hreflang, canonical tags, and a clean URL structure, so the site doesn't get penalized for duplicate or ambiguous content.",
       },
       {
         icon: SpeedIcon,
-        title: "Core Web Vitals Focus",
+        title: "Measured, Not Guessed",
         description:
-          "Performance improvements aimed squarely at the metrics search engines reward.",
+          "Every change verified against real Lighthouse and Search Console data before calling it done.",
       },
       {
         icon: CodeIcon,
@@ -181,23 +279,24 @@ export const allServices: ServiceData[] = [
     icon: OutlineViewIcon,
     title: "UI/UX Implementation",
     description:
-      "Transform Figma and Adobe XD designs into pixel-perfect, fully responsive interfaces for seamless user experiences.",
+      "Turn Figma or Adobe XD designs into interfaces that match them exactly, at every screen size.",
     whatsIncluded: [
       "Pixel-perfect implementation of your Figma or Adobe XD designs.",
       "Consistent spacing, typography, and interaction states across every screen.",
       "Accessible markup and keyboard/focus behavior built in from the start.",
+      "Color combinations checked for sufficient contrast, so text stays readable for every user.",
     ],
     process: [
-      "Review the design file for edge cases — empty states, long text, error states — before building.",
+      "Review the design file for edge cases (empty states, long text, error states) before building.",
       "Build screen by screen, checking against the design at each breakpoint.",
-      "Polish interaction details — hover, focus, transitions — that separate 'implemented' from 'right'.",
+      "Polish interaction details like hover, focus, and transitions, the kind of care that separates 'implemented' from 'right'.",
     ],
     keyFeatures: [
       {
         icon: OutlineViewIcon,
-        title: "Pixel-Perfect Builds",
+        title: "Design Tokens, Not Magic Numbers",
         description:
-          "Interfaces that match your design file, not an approximation of it.",
+          "Spacing, color, and type values pulled from the design system instead of eyeballed per screen.",
       },
       {
         icon: ResponsiveIcon,
@@ -206,9 +305,9 @@ export const allServices: ServiceData[] = [
       },
       {
         icon: ShieldUserIcon,
-        title: "Accessible by Default",
+        title: "Motion That Respects Preferences",
         description:
-          "Semantic markup and focus states considered from the first build, not bolted on later.",
+          "Animations and transitions that honor a user's reduced-motion setting, not just look good in a demo.",
       },
     ],
     outcomes: [
@@ -231,16 +330,51 @@ export const allServices: ServiceData[] = [
         url: "https://motion.dev/",
         alt: "Framer Motion",
       },
+      {
+        src: "https://i.ibb.co/rRdcbGrX/Next-js.webp",
+        url: "https://nextjs.org/",
+        alt: "Next.js",
+      },
+      {
+        src: "https://i.ibb.co/D1CfTmc/material-ui.webp",
+        url: "https://mui.com/",
+        alt: "Material UI",
+      },
+      {
+        src: "https://i.ibb.co/QcWrxrY/chakra-ui.webp",
+        url: "https://chakra-ui.com/",
+        alt: "Chakra UI",
+      },
+      {
+        src: "https://i.ibb.co/rwgrMLM/Bootstrap.webp",
+        url: "https://getbootstrap.com/",
+        alt: "Bootstrap",
+      },
+      {
+        src: "https://i.ibb.co/ckn2DN2/HTML5.webp",
+        url: "https://developer.mozilla.org/en-US/docs/Web/HTML",
+        alt: "HTML5",
+      },
+      {
+        src: "https://i.ibb.co/yXxpkMk/CSS.webp",
+        url: "https://developer.mozilla.org/en-US/docs/Web/CSS",
+        alt: "CSS3",
+      },
+      {
+        src: "https://i.ibb.co/VNpdqLX/javascript.webp",
+        url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+        alt: "JavaScript",
+      },
     ],
   },
   {
     id: 4,
     category: "Design & UX",
-    proofProjectId: 205,
+    proofProjectId: 100,
     icon: ResponsiveIcon,
     title: "Cross-Platform Responsive Design",
     description:
-      "Ensure flawless experiences across desktops, tablets, and mobile devices with fully responsive and adaptive designs.",
+      "Interfaces that hold up across desktops, tablets, and phones, not just the one breakpoint that got tested.",
     whatsIncluded: [
       "Layouts tested and refined across mobile, tablet, and desktop breakpoints.",
       "Touch-friendly interactions alongside mouse and keyboard support.",
@@ -254,15 +388,15 @@ export const allServices: ServiceData[] = [
     keyFeatures: [
       {
         icon: ResponsiveIcon,
-        title: "True Cross-Device Testing",
+        title: "Fluid, Not Just Breakpoint-Based",
         description:
-          "Verified on real breakpoints, not just a couple of presets.",
+          "Type and spacing that scale smoothly between breakpoints instead of jumping at fixed widths.",
       },
       {
         icon: OutlineViewIcon,
-        title: "Consistent Visual Hierarchy",
+        title: "Orientation-Aware",
         description:
-          "The interface reads clearly whether it's a phone or a wide desktop screen.",
+          "Layouts that adapt to portrait and landscape, not just screen width.",
       },
     ],
     outcomes: [
@@ -270,14 +404,39 @@ export const allServices: ServiceData[] = [
     ],
     toolkit: [
       {
-        src: "https://i.ibb.co/WyVJpw0/tailwind.png",
-        url: "https://tailwindcss.com/",
-        alt: "Tailwind CSS",
+        src: "https://i.ibb.co/rRdcbGrX/Next-js.webp",
+        url: "https://nextjs.org/",
+        alt: "Next.js",
       },
       {
-        src: "https://i.ibb.co/SwYYVC8/react.webp",
-        url: "https://react.dev/",
-        alt: "React",
+        src: "https://i.ibb.co/D1CfTmc/material-ui.webp",
+        url: "https://mui.com/",
+        alt: "Material UI",
+      },
+      {
+        src: "https://i.ibb.co/QcWrxrY/chakra-ui.webp",
+        url: "https://chakra-ui.com/",
+        alt: "Chakra UI",
+      },
+      {
+        src: "https://i.ibb.co/rwgrMLM/Bootstrap.webp",
+        url: "https://getbootstrap.com/",
+        alt: "Bootstrap",
+      },
+      {
+        src: "https://i.ibb.co/ckn2DN2/HTML5.webp",
+        url: "https://developer.mozilla.org/en-US/docs/Web/HTML",
+        alt: "HTML5",
+      },
+      {
+        src: "https://i.ibb.co/yXxpkMk/CSS.webp",
+        url: "https://developer.mozilla.org/en-US/docs/Web/CSS",
+        alt: "CSS3",
+      },
+      {
+        src: "https://i.ibb.co/VNpdqLX/javascript.webp",
+        url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+        alt: "JavaScript",
       },
     ],
   },
@@ -287,35 +446,36 @@ export const allServices: ServiceData[] = [
     proofProjectId: 101,
     icon: SpeedIcon,
     title: "Performance Optimization",
-    description:
-      "Optimize web applications for faster load times, improved performance, and a seamless user experience.",
+    description: "Make a web app measurably faster to load and to use.",
     whatsIncluded: [
       "Bundle analysis and code-splitting to cut down what ships to the browser.",
       "Image and asset optimization: lazy loading, proper sizing, and modern formats.",
+      "Images converted to WebP and served from our own hosting instead of third-party links, so they load fast and stay under our control.",
       "Reduction of unnecessary re-renders and heavy client-side work.",
     ],
     process: [
       "Profile the app to find the actual bottlenecks instead of guessing.",
-      "Fix the highest-impact issues first — usually bundle size and render performance.",
+      "Fix the highest-impact issues first, usually bundle size and render performance.",
       "Re-measure after each change to confirm real improvement, not just perceived speed.",
     ],
     keyFeatures: [
       {
         icon: SpeedIcon,
-        title: "Bundle & Code-Splitting",
+        title: "Measured Before Fixed",
         description:
-          "Ship less JavaScript up front and load the rest on demand.",
+          "Every optimization starts from a real profiling run, not a guess at what's slow.",
       },
       {
         icon: ImageOptimizedIcon,
-        title: "Asset Optimization",
-        description: "Images and static assets sized and loaded efficiently.",
+        title: "Self-Hosted, Not Third-Party",
+        description:
+          "Images and fonts served from the app's own domain instead of external CDNs that add their own latency.",
       },
       {
         icon: ComponentsIcon,
-        title: "Fewer Unnecessary Re-renders",
+        title: "Re-Measured After Every Change",
         description:
-          "Component and state structure reviewed to cut wasted render cycles.",
+          "Each fix gets checked against real numbers afterward, so 'faster' is a measurement, not a feeling.",
       },
     ],
     outcomes: [
@@ -333,6 +493,75 @@ export const allServices: ServiceData[] = [
         url: "https://vite.dev/",
         alt: "vite",
       },
+      {
+        src: "https://i.ibb.co/rRdcbGrX/Next-js.webp",
+        url: "https://nextjs.org/",
+        alt: "Next.js",
+      },
+    ],
+  },
+  {
+    id: 14,
+    category: "Development",
+    proofProjectId: 202,
+    icon: ShoppingCartIcon,
+    title: "E-commerce Development",
+    description:
+      "Build an online store: product browsing, cart, and a checkout that actually completes.",
+    whatsIncluded: [
+      "A full storefront: product browsing, filtering, cart, and checkout.",
+      "Order management flows for both customers and admins.",
+      "Secure, well-tested checkout and payment integration points.",
+    ],
+    process: [
+      "Map the shopping flow end-to-end before building any single page.",
+      "Build cart and checkout state carefully, since this is where bugs cost the most.",
+      "Test edge cases: empty cart, failed payments, and out-of-stock items.",
+    ],
+    keyFeatures: [
+      {
+        icon: ShoppingCartIcon,
+        title: "Cart That Survives a Refresh",
+        description:
+          "Cart contents persisted, so a reload or a dropped connection doesn't lose the sale.",
+      },
+      {
+        icon: DatabaseIcon,
+        title: "Stock-Aware Checkout",
+        description:
+          "Checkout blocks a sale the moment an item goes out of stock, instead of accepting an order it can't fulfill.",
+      },
+      {
+        icon: ShieldUserIcon,
+        title: "Tested Payment Edge Cases",
+        description:
+          "Failed payments, expired cards, and double-submits handled explicitly, not left to the payment provider's default error page.",
+      },
+    ],
+    outcomes: [
+      "A storefront customers can actually complete a purchase on without friction.",
+    ],
+    toolkit: [
+      {
+        src: "https://i.ibb.co/SwYYVC8/react.webp",
+        url: "https://react.dev/",
+        alt: "React",
+      },
+      {
+        src: "https://i.ibb.co/MVCh9Rx/Redux.webp",
+        url: "https://redux.js.org/",
+        alt: "Redux",
+      },
+      {
+        src: "https://i.ibb.co/WyVJpw0/tailwind.png",
+        url: "https://tailwindcss.com/",
+        alt: "Tailwind CSS",
+      },
+      {
+        src: "https://i.ibb.co/rRdcbGrX/Next-js.webp",
+        url: "https://nextjs.org/",
+        alt: "Next.js",
+      },
     ],
   },
   {
@@ -341,9 +570,9 @@ export const allServices: ServiceData[] = [
     icon: AiIcon,
     title: "AI Integration",
     description:
-      "Add smart AI features like chatbots, recommendations, and automation to your web apps using OpenAI, TensorFlow, or custom ML models.",
+      "Add AI features, chatbots, recommendations, or automation, to a web app using OpenAI, TensorFlow, or a custom model.",
     whatsIncluded: [
-      "AI features scoped to a real user need — chat, recommendations, or automation — not AI for its own sake.",
+      "AI features scoped to a real user need, chat, recommendations, or automation, not AI for its own sake.",
       "Integration with providers like OpenAI or a custom model, wired into your existing app.",
       "Sensible loading, error, and fallback states around AI responses.",
     ],
@@ -355,21 +584,21 @@ export const allServices: ServiceData[] = [
     keyFeatures: [
       {
         icon: AiIcon,
-        title: "Purpose-Built AI Features",
+        title: "Scoped Before Built",
         description:
-          "Chatbots, recommendations, or automation scoped to an actual user need.",
+          "The actual user problem gets defined before any model or provider gets picked.",
       },
       {
         icon: DatabaseIcon,
-        title: "Provider Integration",
+        title: "Swappable Providers",
         description:
-          "Wired into OpenAI, TensorFlow, or a custom model your team already trusts.",
+          "Wired through an abstraction layer, so switching providers later doesn't mean a rewrite.",
       },
       {
         icon: AlertIcon,
-        title: "Graceful Fallbacks",
+        title: "Rate-Limit Aware",
         description:
-          "Sensible loading, error, and fallback states when the AI response isn't available.",
+          "Built to expect provider rate limits and outages, with a fallback in place instead of a blank screen.",
       },
     ],
     outcomes: [
@@ -395,11 +624,11 @@ export const allServices: ServiceData[] = [
     icon: DatabaseIcon,
     title: "Backend Integration & API Handling",
     description:
-      "Integrate robust backend services and RESTful APIs for smooth data flow and functionality in your applications.",
+      "Connect a frontend to backend services and REST APIs, so data loads reliably and errors don't go unhandled.",
     whatsIncluded: [
       "A clean data-fetching layer connecting your frontend to REST or GraphQL APIs.",
       "Consistent loading, error, and empty states for every data-driven screen.",
-      "Auth-aware requests — tokens, refresh flows — handled centrally instead of per-component.",
+      "Auth-aware requests, tokens and refresh flows, handled centrally instead of per-component.",
     ],
     process: [
       "Map out the API surface the frontend actually needs before writing fetch logic.",
@@ -409,21 +638,21 @@ export const allServices: ServiceData[] = [
     keyFeatures: [
       {
         icon: DatabaseIcon,
-        title: "Centralized Data Layer",
+        title: "One Source of Truth for Cache",
         description:
-          "One consistent way to fetch, cache, and handle API data across the app.",
+          "Server data cached once and shared across components, instead of each screen fetching its own copy.",
       },
       {
         icon: ShieldUserIcon,
-        title: "Auth-Aware Requests",
+        title: "Silent Token Refresh",
         description:
-          "Token handling and refresh flows managed centrally, not duplicated per screen.",
+          "An expired token refreshes in the background mid-request, so the user never sees a surprise logout.",
       },
       {
         icon: AlertIcon,
-        title: "Consistent Error Handling",
+        title: "Retries Before Red Screens",
         description:
-          "Predictable loading, empty, and error states wherever data is fetched.",
+          "Flaky network calls retry automatically before the user ever sees an error.",
       },
     ],
     outcomes: [
@@ -440,15 +669,21 @@ export const allServices: ServiceData[] = [
         url: "https://redux.js.org/",
         alt: "Redux",
       },
+      {
+        src: "https://i.ibb.co/dJkTtBgX/Tanstack-Query.webp",
+        url: "https://tanstack.com/query/latest",
+        alt: "TanStack React Query",
+      },
     ],
   },
   {
     id: 8,
     category: "Consulting & Support",
+    proofProjectId: 100,
     icon: HeadsetIcon,
     title: "Fast & Reliable Support",
     description:
-      "Provide quick response times, continuous assistance, and dedicated support to keep your project running smoothly.",
+      "Quick responses and ongoing support after launch, so a shipped project doesn't get abandoned.",
     whatsIncluded: [
       "Quick turnaround on bug reports and small change requests after launch.",
       "Clear communication on status and timelines, not silence between updates.",
@@ -462,8 +697,9 @@ export const allServices: ServiceData[] = [
     keyFeatures: [
       {
         icon: HeadsetIcon,
-        title: "Fast Response Times",
-        description: "Bug reports and questions don't sit in a queue for days.",
+        title: "A Direct Line, Not a Ticket Queue",
+        description:
+          "You message me directly; there's no support ticket system to get lost in.",
       },
       {
         icon: AlertIcon,
@@ -483,7 +719,7 @@ export const allServices: ServiceData[] = [
     icon: ComponentsIcon,
     title: "Custom Component Development",
     description:
-      "Develop reusable, high-performance UI components tailored to your application’s needs with modern best practices.",
+      "Reusable UI components built to your design system, documented well enough for your team to actually reuse them.",
     whatsIncluded: [
       "Reusable UI components built to your design system's spacing, color, and typography rules.",
       "Components documented well enough for your team to reuse confidently.",
@@ -497,15 +733,15 @@ export const allServices: ServiceData[] = [
     keyFeatures: [
       {
         icon: ComponentsIcon,
-        title: "Design-System Aligned",
+        title: "Composable by Default",
         description:
-          "Components that follow your existing spacing, color, and typography rules.",
+          "Built to combine cleanly with other components, not as one-off special cases.",
       },
       {
         icon: CodeReviewIcon,
-        title: "Thoughtful Prop APIs",
+        title: "Documented With Real Examples",
         description:
-          "Flexible enough to reuse, simple enough not to fight with.",
+          "Usage examples from at least two real screens, not just a prop-types list.",
       },
     ],
     outcomes: [
@@ -522,19 +758,24 @@ export const allServices: ServiceData[] = [
         url: "https://tailwindcss.com/",
         alt: "Tailwind CSS",
       },
+      {
+        src: "https://i.ibb.co/rRdcbGrX/Next-js.webp",
+        url: "https://nextjs.org/",
+        alt: "Next.js",
+      },
     ],
   },
-
   {
     id: 10,
     category: "Development",
     proofProjectId: 202,
-    icon: CodeReviewIcon,
+    icon: BuildingIcon,
     title: "Clean Code Architecture",
     description:
-      "Deliver well-structured, maintainable, and scalable codebases following industry standards and clean code principles.",
+      "Refactor a codebase toward clear structure and consistent patterns, without breaking it along the way.",
     whatsIncluded: [
       "A review of the current codebase structure, naming, and separation of concerns.",
+      "Semantic HTML elements in place of generic divs, so the markup itself describes the page's structure.",
       "Refactoring toward modular, well-organized folders and components.",
       "Consistent patterns applied across the codebase, not just the files touched most recently.",
     ],
@@ -546,15 +787,15 @@ export const allServices: ServiceData[] = [
     keyFeatures: [
       {
         icon: CodeReviewIcon,
-        title: "Structured Refactors",
+        title: "Working Software at Every Step",
         description:
-          "Incremental, safe refactors toward a cleaner, more modular codebase.",
+          "The app stays shippable throughout the refactor, never a broken 'in-progress' branch for weeks.",
       },
       {
         icon: ComponentsIcon,
-        title: "Consistent Patterns",
+        title: "Documented So It Sticks",
         description:
-          "The same conventions applied everywhere, not just in the newest files.",
+          "The resulting conventions get written down, so the codebase doesn't drift back to old habits later.",
       },
     ],
     outcomes: [
@@ -571,6 +812,11 @@ export const allServices: ServiceData[] = [
         url: "https://www.typescriptlang.org/",
         alt: "TypeScript",
       },
+      {
+        src: "https://i.ibb.co/rRdcbGrX/Next-js.webp",
+        url: "https://nextjs.org/",
+        alt: "Next.js",
+      },
     ],
   },
   {
@@ -580,9 +826,9 @@ export const allServices: ServiceData[] = [
     icon: ReduxIcon,
     title: "State Management Solutions",
     description:
-      "Implement efficient state management using Redux, React Query, and Zustand to ensure smooth performance and scalability.",
+      "Set up state management, Redux, React Query, or Zustand, matched to what the app actually needs.",
     whatsIncluded: [
-      "The right state tool for the job — Redux, React Query, or Zustand — not one tool forced everywhere.",
+      "The right state tool for the job (Redux, React Query, or Zustand) instead of one tool forced everywhere.",
       "Clear separation between server state, UI state, and global app state.",
       "Predictable data flow that's easy to debug.",
     ],
@@ -594,15 +840,15 @@ export const allServices: ServiceData[] = [
     keyFeatures: [
       {
         icon: ReduxIcon,
-        title: "Right Tool for the State",
+        title: "No Redux for a Toggle",
         description:
-          "Redux, React Query, or Zustand chosen based on what the app actually needs.",
+          "A simple piece of local state stays local; heavier tools are reserved for where they actually earn their complexity.",
       },
       {
         icon: DatabaseIcon,
-        title: "Server vs. UI State Separation",
+        title: "Cache Invalidation Handled",
         description:
-          "Clear boundaries so data-fetching state doesn't get tangled with UI state.",
+          "Server data refreshes automatically after a mutation, instead of going stale until a manual reload.",
       },
     ],
     outcomes: [
@@ -619,6 +865,11 @@ export const allServices: ServiceData[] = [
         url: "https://zustand-demo.pmnd.rs/",
         alt: "Zustand",
       },
+      {
+        src: "https://i.ibb.co/dJkTtBgX/Tanstack-Query.webp",
+        url: "https://tanstack.com/query/latest",
+        alt: "TanStack React Query",
+      },
     ],
   },
   {
@@ -628,7 +879,7 @@ export const allServices: ServiceData[] = [
     icon: LightBulbIcon,
     title: "Technical Consulting",
     description:
-      "Get expert guidance on adopting modern frontend technologies and best practices for your projects.",
+      "Honest guidance on a stack and architecture, from someone who'd have to live with the advice too.",
     whatsIncluded: [
       "An honest assessment of your current stack and where it's likely to cause pain.",
       "Practical recommendations scoped to your team's size and timeline, not generic best-practice lists.",
@@ -642,15 +893,15 @@ export const allServices: ServiceData[] = [
     keyFeatures: [
       {
         icon: LightBulbIcon,
-        title: "Practical Recommendations",
+        title: "Timeline-Aware",
         description:
-          "Guidance scoped to your team and timeline, not generic best-practice lists.",
+          "Recommendations sized to what a team can actually ship this quarter, not a five-year roadmap.",
       },
       {
         icon: CodeReviewIcon,
-        title: "Stack & Architecture Review",
+        title: "No Tool-of-the-Month",
         description:
-          "An honest look at what's working and what's likely to cause pain later.",
+          "A new tool only gets recommended when it solves a problem the project actually has.",
       },
     ],
     outcomes: ["Clearer technical direction and fewer costly missteps."],
@@ -662,10 +913,10 @@ export const allServices: ServiceData[] = [
     icon: ShieldUserIcon,
     title: "User Experience Enhancements",
     description:
-      "Focus on intuitive, user-centered design to ensure smooth interactions and high user satisfaction across all platforms.",
+      "Find the friction in a product's key flows and fix it, screen by screen.",
     whatsIncluded: [
       "A review of key user flows to find friction points and confusing interactions.",
-      "Targeted UX improvements — clearer feedback, better empty/error states, smoother transitions.",
+      "Targeted UX improvements: clearer feedback, better empty/error states, and smoother transitions.",
       "Small interaction-design fixes that add up to a noticeably better feel.",
     ],
     process: [
@@ -676,15 +927,15 @@ export const allServices: ServiceData[] = [
     keyFeatures: [
       {
         icon: ShieldUserIcon,
-        title: "Friction-Point Reviews",
+        title: "Walked, Not Just Reviewed",
         description:
-          "Key flows walked through like a real user to spot confusing moments.",
+          "Tested by actually clicking through the flow as a new user would, not just reading a wireframe.",
       },
       {
         icon: AnimationIcon,
-        title: "Smoother Interactions",
+        title: "Feedback Fast Enough to Feel Instant",
         description:
-          "Transitions and feedback states tuned so the product feels more responsive.",
+          "Every action gets a visible response quickly, instead of leaving the user wondering if it registered.",
       },
     ],
     outcomes: [
@@ -701,63 +952,10 @@ export const allServices: ServiceData[] = [
         url: "https://react.dev/",
         alt: "React",
       },
-    ],
-  },
-  {
-    id: 14,
-    category: "Development",
-    proofProjectId: 202,
-    icon: ShoppingCartIcon,
-    title: "E-commerce Development",
-    description:
-      "Develop feature-rich e-commerce platforms with seamless product browsing, cart management, and secure checkout processes.",
-    whatsIncluded: [
-      "A full storefront: product browsing, filtering, cart, and checkout.",
-      "Order management flows for both customers and admins.",
-      "Secure, well-tested checkout and payment integration points.",
-    ],
-    process: [
-      "Map the shopping flow end-to-end before building any single page.",
-      "Build cart and checkout state carefully — this is where bugs cost the most.",
-      "Test edge cases: empty cart, failed payments, and out-of-stock items.",
-    ],
-    keyFeatures: [
       {
-        icon: ShoppingCartIcon,
-        title: "Full Shopping Flow",
-        description:
-          "Browsing, filtering, cart, and checkout built as one coherent journey.",
-      },
-      {
-        icon: DatabaseIcon,
-        title: "Order & Inventory Aware",
-        description:
-          "Product and order data modeled to support real store operations.",
-      },
-      {
-        icon: ShieldUserIcon,
-        title: "Secure Checkout",
-        description: "Payment and checkout flows built and tested with care.",
-      },
-    ],
-    outcomes: [
-      "A storefront customers can actually complete a purchase on without friction.",
-    ],
-    toolkit: [
-      {
-        src: "https://i.ibb.co/SwYYVC8/react.webp",
-        url: "https://react.dev/",
-        alt: "React",
-      },
-      {
-        src: "https://i.ibb.co/MVCh9Rx/Redux.webp",
-        url: "https://redux.js.org/",
-        alt: "Redux",
-      },
-      {
-        src: "https://i.ibb.co/WyVJpw0/tailwind.png",
-        url: "https://tailwindcss.com/",
-        alt: "Tailwind CSS",
+        src: "https://i.ibb.co/rRdcbGrX/Next-js.webp",
+        url: "https://nextjs.org/",
+        alt: "Next.js",
       },
     ],
   },

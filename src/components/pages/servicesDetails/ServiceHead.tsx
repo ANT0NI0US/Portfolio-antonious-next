@@ -1,6 +1,5 @@
 import SectionDetailsHead from "@/components/common/SectionDetailsHead";
 import InfoBlock from "@/components/ui/InfoBlock";
-import InlineList from "@/components/ui/InlineList";
 import { IconProps } from "@/icons/types";
 import { ComponentType } from "react";
 
@@ -9,7 +8,6 @@ interface ServiceHeadProps {
   mainTitle: string;
   description: string;
   category: string;
-  tools?: string[];
   icon?: ComponentType<IconProps>;
 }
 
@@ -18,7 +16,6 @@ export default function ServiceHead({
   mainTitle,
   description,
   category,
-  tools = [],
   icon: Icon,
 }: ServiceHeadProps) {
   return (
@@ -33,14 +30,6 @@ export default function ServiceHead({
             <InfoBlock label="Category">
               <span className="text-light/65">{category}</span>
             </InfoBlock>
-
-            {tools.length ? (
-              <InfoBlock label="Tools">
-                <InlineList items={tools} />
-              </InfoBlock>
-            ) : (
-              <></>
-            )}
           </div>
         </div>
 

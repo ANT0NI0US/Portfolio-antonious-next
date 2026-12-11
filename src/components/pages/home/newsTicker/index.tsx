@@ -6,11 +6,13 @@ export default function NewsTicker() {
 
   const tickerItems = [
     "AVAILABLE FOR FREELANCE WORK",
-    `~${years} YEARS BUILDING PRODUCTION REACT APPS`,
-    "PIXEL-PERFECT. PERFORMANT. PRODUCTION-READY.",
-    "LET'S BUILD SOMETHING EXCEPTIONAL",
+    `~${years} YEARS BUILDING PRODUCTION REACT & NODE APPS`,
+    "FULL STACK: REACT, NODE.JS, EXPRESS & MONGODB",
+    "PIXEL-PERFECT AND PRODUCTION-READY",
+    "I OWN THE WHOLE STACK, FRONTEND TO BACKEND",
+    "LET'S BUILD SOMETHING THAT SHIPS",
     "FROM IDEA TO DEPLOYED PRODUCT",
-    "CLEAN CODE. REAL RESULTS.",
+    "CODE THAT STAYS CLEAN IN PRODUCTION",
   ];
 
   return (
@@ -19,12 +21,9 @@ export default function NewsTicker() {
         {tickerItems.map((text, index) => (
           <span
             key={index}
-            className="flex items-center gap-6 pr-6 text-xl font-extrabold tracking-wide whitespace-nowrap uppercase sm:gap-10 sm:pr-10 sm:text-2xl"
+            className="flex items-center pr-12 text-xl font-extrabold tracking-wide whitespace-nowrap uppercase sm:pr-20 sm:text-2xl"
           >
             {text}
-            <span aria-hidden="true" className="text-secondary/40">
-              ★
-            </span>
           </span>
         ))}
       </Marquee>

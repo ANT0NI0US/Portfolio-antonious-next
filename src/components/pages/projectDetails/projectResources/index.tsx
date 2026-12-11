@@ -3,7 +3,13 @@ import { ProjectData } from "@/data/projects";
 import ResourceLinks from "./ResourceLinks";
 import DemoAccounts from "./DemoAccounts";
 
-const LINK_KEYS = ["url", "githubLink", "video", "documentation"] as const;
+const LINK_KEYS = [
+  "url",
+  "githubLink",
+  "githubLinkFrontend",
+  "video",
+  "documentation",
+] as const;
 
 interface ProjectResourcesProps {
   project: ProjectData;

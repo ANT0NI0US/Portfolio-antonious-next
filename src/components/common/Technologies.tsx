@@ -41,10 +41,10 @@ export default function Technologies({
               title={`Learn more about ${el.alt}`}
               className="hover:bg-primary/10 hover:border-primary/50 bg-light/5 border-primary/20 flex w-fit cursor-pointer items-center gap-1.5 rounded-full border px-4 py-1.5 transition-colors duration-300"
             >
-              <div className="relative size-6">
+              <div className="relative size-8 shrink-0 p-1.5">
                 <Image
                   fill
-                  sizes="24px"
+                  sizes="32px"
                   loading="lazy"
                   title={el.alt}
                   src={el.src}

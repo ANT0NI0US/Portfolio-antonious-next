@@ -14,7 +14,7 @@ export default function FullBleedQuote() {
       />
       <div className="bg-secondary/55 absolute inset-0" />
       <div className="flexCenter absolute inset-0 container py-6 text-center">
-        <QuoteData quote="From concept to production — built to perform and designed to impress." />
+        <QuoteData quote="From concept to production, built to perform." />
       </div>
     </div>
   );

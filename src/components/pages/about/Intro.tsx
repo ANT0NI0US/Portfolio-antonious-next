@@ -12,7 +12,7 @@ export default function Intro() {
             fill
             sizes="112px"
             src="https://res.cloudinary.com/dnekgcumk/image/upload/v1777467024/Antonious_Nasr_Frontend_developer_gidlhi.webp"
-            alt="Antonious Nasr — Frontend Developer"
+            alt="Antonious Nasr — Full Stack Developer"
             loading="lazy"
             decoding="async"
             className="object-cover"
@@ -23,7 +23,7 @@ export default function Intro() {
       {/* CAPTION */}
       <div className="flex flex-col items-center gap-1 text-center">
         <span className="text-light font-bold">Antonious Nasr</span>
-        <span className="text-light/55 text-sm">Frontend Developer</span>
+        <span className="text-light/55 text-sm">Full Stack Developer</span>
         <span className="text-primary mt-1 flex items-center gap-1.5 text-xs font-semibold">
           <span className="bg-primary size-1.5 animate-pulse rounded-full" />
           Available for work

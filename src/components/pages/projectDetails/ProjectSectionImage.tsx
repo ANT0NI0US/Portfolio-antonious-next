@@ -17,7 +17,7 @@ export default function ProjectSectionImage({
         loading="lazy"
         src={src}
         alt={alt}
-        className="object-cover"
+        className="object-contain"
       />
     </div>
   );

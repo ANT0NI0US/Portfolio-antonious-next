@@ -5,7 +5,7 @@ export const VALUE_PROPS = [
     icon: SpeedIcon,
     title: "Fast Turnaround",
     description:
-      "Clear timelines and steady, visible progress — not radio silence until the deadline.",
+      "Clear timelines and steady, visible progress you can actually see as you go.",
   },
   {
     icon: CodeReviewIcon,
@@ -17,12 +17,12 @@ export const VALUE_PROPS = [
     icon: ChatIcon,
     title: "Direct Communication",
     description:
-      "You talk directly to the person actually writing the code — no middlemen.",
+      "You talk directly to the person actually writing the code, with no middlemen in between.",
   },
   {
     icon: HeadsetIcon,
     title: "Post-Launch Support",
     description:
-      "I don't disappear the day it ships — quick fixes and follow-ups when you need them.",
+      "I don't disappear the day it ships. Quick fixes and follow-ups are there when you need them.",
   },
 ];

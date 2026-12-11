@@ -67,22 +67,26 @@ export const experiences: ExperienceData[] = [
     employmentType: "Full-time",
     employmentMode: "On-site",
     summary:
-      "Joined crēation LLC as a Mid-Level Frontend Developer, where I’ve significantly expanded my skill set in managing and refactoring legacy codebases, mastering Fabric.js for dynamic canvas features, and collaborating closely with the team to drive effective solutions. This role marked a key milestone in my career by elevating both my technical capabilities and communication within cross-functional teams.",
+      "Joined Crēation LLC as a mid-level frontend developer with solid experience already behind me, refactoring legacy code and building dynamic canvas features with Fabric.js. Over the months since, the role grew into owning the Création project end to end: finishing the outstanding backend work, taking full control of deployment, and becoming one of the main technical voices behind the product's direction.",
     keyAchievements: [
       "Boosted user satisfaction by 40% via polished UX implementations.",
       "Cut development time by 20% by building reusable components/templates.",
       "Delivered full bilingual support (Arabic/English) via i18n, covering 100% of UI strings.",
       "Implemented SEO best practices resulting in improved search rankings for client websites",
+      "Completed the outstanding Création backend requirements (business logic and data modeling) with AI-assisted development in Claude, since hands-on PHP wasn't my background going in — I directed every result against the real spec and verified it myself.",
+      "Took full ownership of deployment: the production site on Hostinger and the Vercel staging environment, including server access and deploy credentials.",
     ],
     coreResponsibilities: [
       "Developed interactive web apps with React.js, JavaScript (ES6), and HTML5/CSS3.",
       "Converting UI/UX designs into interactive, responsive, and accessible interfaces.",
-      "Designed and implemented responsive layouts for seamless cross-device experiences.",
+      "Designed and implemented responsive layouts that work cleanly across devices.",
       "Managing state efficiently using Redux Toolkit.",
       "Set up Github CI/CD pipelines and managed code using Git for smooth deployment.",
       "Adhering to best coding practices by writing clean, maintainable code.",
       "Delivering high-quality, well-tested code that meets client expectations and requirements.",
       "Continuously improving the applications I work on.",
+      "Owning both the frontend and the remaining backend work needed to match the company's exact requirements.",
+      "Acting as a primary technical voice on the project, with most frontend and architecture calls made on my recommendation.",
     ],
     softSkills: [
       "Communication",
@@ -118,7 +122,6 @@ export const experiences: ExperienceData[] = [
       "Modular Architecture",
       "Reusable Components",
       "Problem Solving",
-      "Supabase",
       "Responsive Design",
       "UI/UX Principles",
       "Code Review",
@@ -139,7 +142,13 @@ export const experiences: ExperienceData[] = [
       "SEO",
       "Code Refactoring",
     ],
-    deploymentTools: ["GitHub CI/CD", "Vercel", "Digital Ocean"],
+    deploymentTools: [
+      "GitHub CI/CD",
+      "Hostinger",
+      "Vercel",
+      "Digital Ocean",
+      "AWS",
+    ],
     projects: creationProjects,
   },
   {
@@ -152,7 +161,7 @@ export const experiences: ExperienceData[] = [
     employmentType: "Full-time",
     employmentMode: "On-site",
     summary:
-      "Contributed to the full lifecycle of high-impact web applications, focusing on performance, scalability, and a seamless user experience. Delivered value across multiple domains by building robust interfaces and managing complex frontend architecture using modern stacks.",
+      "Worked across the full lifecycle of production web applications, focusing on performance, scalability, and a consistent user experience across several business domains with a modern frontend stack.",
     keyAchievements: [
       "Delivered 8+ successful web applications",
       "Reduced page load time by 30% through performance optimizations.",
@@ -162,12 +171,13 @@ export const experiences: ExperienceData[] = [
       "Delivered full bilingual support (Arabic/English) via i18n, covering 100% of UI strings.",
     ],
     coreResponsibilities: [
-      "Developed interactive web apps with React.js, JavaScript (ES6), and HTML5/CSS3.",
-      "Designed and implemented responsive layouts for seamless cross-device experiences.",
+      "Developed interactive web apps with React.js, Next.js, JavaScript (ES6), and HTML5/CSS3.",
+      "Designed and implemented responsive layouts that work cleanly across devices.",
       "Collaborated with UX/UI designers to translate wireframes into working features.",
-      "Used Redux, React Query, and Chakra UI / Tailwind CSS / Material UI for scalable frontend architecture.",
+      "Used Redux, React Query, and Chakra UI / Tailwind CSS for scalable frontend architecture.",
       "Set up GitLab CI/CD pipelines and managed code using Git for smooth deployment.",
       "Collaborated with clients to understand project requirements.",
+      "In the final eight months, took on informal team-lead duties for the frontend: deciding who worked on what across the team and reviewing their output before release.",
     ],
     softSkills: [
       "Teamwork",
@@ -232,6 +242,7 @@ export const experiences: ExperienceData[] = [
     ],
     techHighlights: [
       "React",
+      "Next",
       "Redux",
       "Tailwind CSS",
       "Tanstack/react-query",

@@ -44,7 +44,7 @@ export default function StatsPanel() {
         <div className="pl-4">
           <span className="text-light/50">stack:</span>{" "}
           <span className="text-light">
-            [&quot;React&quot;, &quot;Next&quot;]
+            [&quot;React&quot;, &quot;Next&quot;, &quot;Node&quot;]
           </span>
         </div>
 

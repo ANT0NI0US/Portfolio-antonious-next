@@ -1,7 +1,12 @@
 import { DocumentIcon, GithubIcon, LinkIcon, VideoIcon } from "@/icons";
 import { ProjectData } from "@/data/projects";
 
-type ResourceLinkKey = "url" | "githubLink" | "video" | "documentation";
+type ResourceLinkKey =
+  | "url"
+  | "githubLink"
+  | "githubLinkFrontend"
+  | "video"
+  | "documentation";
 
 const RESOURCE_LINKS: {
   key: ResourceLinkKey;
@@ -10,6 +15,7 @@ const RESOURCE_LINKS: {
 }[] = [
   { key: "url", label: "Live Demo", icon: LinkIcon },
   { key: "githubLink", label: "View Code", icon: GithubIcon },
+  { key: "githubLinkFrontend", label: "Frontend Code", icon: GithubIcon },
   { key: "video", label: "Watch Demo", icon: VideoIcon },
   { key: "documentation", label: "Documentation", icon: DocumentIcon },
 ];
