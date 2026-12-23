@@ -47,6 +47,7 @@ export const techSkills = [
       "Nodemailer",
       "Helmet",
       "AWS S3",
+      "Cloudflare R2",
       "Cloudinary",
       "Firebase Cloud Messaging",
       "Argon2 / bcrypt Password Hashing",
@@ -110,6 +111,7 @@ export const techSkills = [
   {
     title: "Code Quality & Maintainability",
     description: [
+      "Object-Oriented Programming (OOP)",
       "Code Refactoring",
       "Clean Code Principles",
       "Modular Architecture",

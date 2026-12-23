@@ -658,6 +658,8 @@ export const personalProjects: ProjectData[] = [
       "Modeled a small but real social graph (posts, comments, reactions, and friend requests) with Mongoose schemas and Zod validation on every input.",
       "Removed a locally-committed Firebase service-account key from the codebase, replacing it with a base64-encoded environment variable and gitignoring the raw key file.",
       "Added a GraphQL endpoint alongside the REST API for post lookups and reactions, reusing the exact same authentication middleware rather than gating it by endpoint. A public/private split for GraphQL specifically was considered and rejected, since authorization there belongs per resolver, not per transport.",
+      "Built one shared Zod-validation layer (`validation` / `GQLValidation` / `SocketValidation`) reused across REST, GraphQL, and every Socket.IO event, so all three transports validate against the same schemas and return the same bilingual (Arabic/English) translated error messages instead of three separate implementations.",
+      "Split the Socket.IO layer into a gateway/events/service structure per domain (chat, user) instead of one monolithic handler, with every inbound event schema-validated before it reaches the service layer and a uniform `custom_error` event for any failure.",
     ],
     responsibilities: [
       "Built the posts, comments, reactions (likes), friend-request, and notification modules end to end.",
@@ -677,7 +679,7 @@ export const personalProjects: ProjectData[] = [
         icon: UsersIcon,
         title: "Real-Time Chat & Presence (Socket.IO)",
         description:
-          "JWT-authenticated Socket.IO gateway for one-to-one and group chat, with Redis-tracked online presence across every device.",
+          "JWT-authenticated Socket.IO gateway for one-to-one and group chat, with Redis-tracked online presence across every device. Every event is Zod-validated through the same schema layer as the REST API, with a uniform error event on failure.",
       },
       {
         icon: NotificationIcon,
@@ -1873,27 +1875,66 @@ export const personalProjects: ProjectData[] = [
       "Practiced structuring a card-based, multi-section admin UI in plain HTML/CSS.",
     ],
   },
-  // {
-  //   type: "Html & CSS & JS",
-  //   title: "Bondi",
-  //   imgUrl: "https://i.ibb.co/z6jF1nR/bootstrap-project-one.webp",
-  //   url: "https://bondi-bootstrap-website.netlify.app/",
-  //   githubLink: "https://github.com/ANT0NI0US/Bondi",
-  //   toolkit: [
-  //     {
-  //       src: "https://i.ibb.co/yXxpkMk/CSS.webp",
-  //       alt: "CSS3",
-  //     },
-  //     {
-  //       src: "https://i.ibb.co/ckn2DN2/HTML5.webp",
-  //       alt: "HTML5",
-  //     },
-  //     {
-  //       src: "https://i.ibb.co/rwgrMLM/Bootstrap.webp",
-  //       alt: "Bootstrap",
-  //     },
-  //   ],
-  // },
+  // HTML CSS PROJECT
+  {
+    id: 225,
+    type: "Html & CSS & JS",
+    category: "personal",
+    title: "Nimbus",
+    imgUrl: "https://i.ibb.co/XxczQB8Z/nimbus.webp",
+    url: "https://nimbus-five-wheat.vercel.app/",
+    githubLink: "https://github.com/ANT0NI0US/nimbus",
+    description:
+      "A Bootstrap-based multi-section landing page covering About, Services, Portfolio, and Contact Us, with a responsive navbar (collapsible on mobile) and a fully responsive grid layout.",
+    toolkit: [
+      {
+        src: "https://i.ibb.co/yXxpkMk/CSS.webp",
+        alt: "CSS3",
+      },
+      {
+        src: "https://i.ibb.co/ckn2DN2/HTML5.webp",
+        alt: "HTML5",
+      },
+      {
+        src: "https://i.ibb.co/rwgrMLM/Bootstrap.webp",
+        alt: "Bootstrap",
+      },
+    ],
+    keyObjectives: [
+      "Build a multi-section Bootstrap landing page: About, Services, Portfolio, and Contact Us.",
+      "Keep the layout fully responsive across mobile, tablet, and desktop.",
+    ],
+    challengesSolved: [
+      "Adapted Bootstrap's grid system across breakpoints while keeping custom styling consistent.",
+      "Built a collapsible mobile navbar instead of relying on the desktop layout alone.",
+    ],
+    responsibilities: [
+      "Built all four sections (About, Services, Portfolio, Contact Us) with Bootstrap's grid.",
+      "Implemented the responsive navbar and custom breakpoint styling.",
+    ],
+    keyFeatures: [
+      {
+        icon: ListIcon,
+        title: "Multi-Section Layout",
+        description: "About, Services, Portfolio, and Contact Us in one page.",
+      },
+      {
+        icon: ResponsiveIcon,
+        title: "Fully Responsive",
+        description:
+          "A Bootstrap grid layout with a collapsible mobile navbar.",
+      },
+      {
+        icon: FormIcon,
+        title: "Contact Section",
+        description: "A dedicated Contact Us section to reach out directly.",
+      },
+    ],
+    keyOutcomes: [
+      "Delivered a complete, responsive Bootstrap landing page.",
+      "Practiced building a multi-section page on top of Bootstrap's grid and components.",
+    ],
+  },
   // {
   //   type: "Html & CSS & JS",
   //   title: "EliteCrop",

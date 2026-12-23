@@ -12,11 +12,11 @@ const cvLinks: { label: string; href: string }[] = [
   },
   {
     label: "Full Stack Developer",
-    href: "https://drive.google.com/file/d/1c2yZJf0GhwTLv8Dq1yx5xe1dW00fLMqY/view",
+    href: "https://drive.google.com/file/d/1GnSHKePfDEkZFK53frhOzFN0G00jvete/view",
   },
   {
     label: "Backend Developer",
-    href: "https://drive.google.com/file/d/1qaliwbKmzXjoooE5hgmiot8mMuQV8t55/view",
+    href: "https://drive.google.com/file/d/1uHKK-_7hJp71PJ4xCIYpCq00o6sNlmlQ/view",
   },
 ];
 
