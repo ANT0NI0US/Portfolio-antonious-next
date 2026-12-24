@@ -8,15 +8,15 @@ import { useEffect, useState } from "react";
 const cvLinks: { label: string; href: string }[] = [
   {
     label: "Frontend Developer",
-    href: "https://drive.google.com/file/d/1-dBD8U2dGrxUwqt91-4YbEt_s0xv-jt4/view",
+    href: "https://drive.google.com/file/d/1crU5G21QnMUsguVW5QZEeVj08hircOwO/view",
   },
   {
     label: "Full Stack Developer",
-    href: "https://drive.google.com/file/d/1GnSHKePfDEkZFK53frhOzFN0G00jvete/view",
+    href: "https://drive.google.com/file/d/1Ea_cx9qMr-Fj5H8vsMvnKiLm7RdbejdK/view",
   },
   {
     label: "Backend Developer",
-    href: "https://drive.google.com/file/d/1uHKK-_7hJp71PJ4xCIYpCq00o6sNlmlQ/view",
+    href: "https://drive.google.com/file/d/1Bu6sCWpNmzDd8Qi7eQHg652OBJBTmBeC/view",
   },
 ];
 
